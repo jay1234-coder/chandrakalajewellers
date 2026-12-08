@@ -767,7 +767,6 @@ html, body {
             <div class="cj-ig-frame">
                 <?php if ($isVideo): ?>
                     <video class="cj-ig-video"
-                           <?= $idx === 0 ? 'src="' . htmlspecialchars((string)$slide['hd_url'], ENT_QUOTES, 'UTF-8') . '" data-hydrated="1"' : '' ?>
                            data-src="<?= htmlspecialchars((string)$slide['hd_url'], ENT_QUOTES, 'UTF-8') ?>"
                            <?php if (!empty($slide['poster_thumb'])): ?>poster="<?= htmlspecialchars((string)$slide['poster_thumb'], ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?>
                            muted

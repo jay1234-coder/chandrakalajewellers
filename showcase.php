@@ -604,9 +604,10 @@ $seo = cj_merge_seo([
                     <span>●</span>
                     <?= $isShowroomOpen ? 'Showroom Open Now · Until 8:00 PM IST' : 'Showroom Hours: 10:00 AM – 8:00 PM IST' ?>
                 </span>
-                <h1 style="font-family:'Playfair Display',serif;font-size:24px;margin:0 0 6px;line-height:1.25;">
-                    ChandraKala Jewellers, Khedbrahma
+                <h1 style="font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.28;">
+                    <?= htmlspecialchars(cj_reel_seo_title($reel), ENT_QUOTES, 'UTF-8') ?>
                 </h1>
+                <p style="margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--text-primary);">ChandraKala Jewellers, Khedbrahma</p>
                 <p style="margin:0;font-size:13px;color:var(--text-secondary);">
                     Opp. Bhoomi Complex, Civil Road, Khedbrahma, Sabarkantha, Gujarat 383255 &bull; <strong>BIS 916 Hallmarked Gold &amp; 925 Silver</strong>
                 </p>
