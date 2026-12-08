@@ -720,6 +720,7 @@ html, body {
 <?php if ($viewMode === 'feed'): ?>
 <!-- ENDLESS INSTAGRAM-STYLE REELS FEED (VIDEOS + SPONSORED SHOP & CATALOGUE PHOTO ADS) -->
 <div class="cj-ig-shell">
+    <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Jewellery Reels — 916 Gold &amp; Bridal Videos | ChandraKala Jewellers</h1>
     <header class="cj-ig-topbar">
         <a href="/index1" class="cj-ig-top-btn" aria-label="Back to home">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
