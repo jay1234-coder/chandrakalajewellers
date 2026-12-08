@@ -75,9 +75,9 @@ $gujaratFaqs = [
 $pageCanonical = cj_abs_url('top-jewellers-in-gujarat');
 
 $seo = cj_merge_seo([
-    'title' => 'Top Jeweller in Gujarat — ChandraKala Jewellers | 100% BIS 916 Gold, Silver & Live Rates',
-    'description' => 'ChandraKala Jewellers is a premier jeweller in Gujarat, trusted for 100% BIS 916 HUID hallmarked gold, pure 999 silver, live daily IST rates & insured statewide delivery across Gujarat.',
-    'keywords' => 'top jeweller in gujarat, jeweller in gujarat, top jewellers in gujarat, jewellers in gujarat, best jeweller in gujarat, best jewellers in gujarat, trusted gold jeweller gujarat, 916 hallmark jewellery gujarat, ahmedabad surat vadodara rajkot jeweller, chandrakala jewellers',
+    'title' => 'Top Jeweller in Gujarat — ChandraKala Jewellers | Best 916 BIS Gold, Bridal Jewellery & Live Rates',
+    'description' => 'ChandraKala Jewellers is a trusted top jeweller in Gujarat for 100% BIS 916 HUID hallmarked gold, traditional Gujarati bridal jewellery, live daily 22K/24K gold rates & insured delivery across Gujarat.',
+    'keywords' => 'top jeweller in gujarat, jeweller in gujarat, top jewellers in gujarat, jewellers in gujarat, best jeweller in gujarat, best jewellers in gujarat, best gold jewellery showroom in gujarat, famous jewellers in gujarat, trusted jeweller in gujarat, 916 hallmarked gold jewellery gujarat, traditional gujarati bridal jewellery, today gold rate in gujarat, 22k gold rate today gujarat, ahmedabad surat vadodara rajkot jeweller, chandrakala jewellers',
     'canonical' => $pageCanonical,
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),
     'schema' => [
@@ -513,28 +513,28 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
 
         <div class="ornament-grid">
             <div class="ornament-card">
-                <h4>Dokiya &amp; Tanmaniya (ડોકિયા)</h4>
-                <p>Signature 22K gold Dokiya and Mangalsutra designs with fine filigree, meenakari accents, and auspicious black beads for Gujarati brides.</p>
+                <h4>Dokiya, Tanmaniya &amp; Jadtar Mangalsutra</h4>
+                <p>Signature 22K gold Dokiya, Tanmaniya, and Jadtar Mangalsutra designs with fine filigree, meenakari accents, and auspicious black beads for Gujarati brides.</p>
             </div>
             <div class="ornament-card">
-                <h4>Patala &amp; Pichodi (પાટલા અને પીછોડી)</h4>
-                <p>Authentic Gujarati solid gold wedding bangles handcrafted in pair sets, featuring embossed floral and royal geometric motifs.</p>
+                <h4>Patala, Pichodi &amp; Kundan Bangdi</h4>
+                <p>Authentic Gujarati solid gold wedding bangles (Patala, Pichodi, and Kundan Bangdi) handcrafted in pair sets alongside traditional bridal Choodla pairings.</p>
             </div>
             <div class="ornament-card">
                 <h4>Rani Haar &amp; Chandan Haar</h4>
-                <p>Grand multi-layered 22K bridal gold necklaces, exquisitely styled with peacock emblems and heritage temple craftsmanship.</p>
+                <p>Grand multi-layered 22K bridal gold necklaces, exquisitely styled with peacock emblems and heritage temple craftsmanship for Panetar &amp; Gharchola ensembles.</p>
+            </div>
+            <div class="ornament-card">
+                <h4>Damini, Maang Tikka, Baajubandh &amp; Hathphool</h4>
+                <p>Traditional Gujarati bridal headgear (Damini / Maang Tikka), armlets (Baajubandh), and hand harnesses (Hathphool) crafted to custom weight specifications.</p>
             </div>
             <div class="ornament-card">
                 <h4>Kundan Butti &amp; Jhumki</h4>
                 <p>Antique matte-finish and Kundan earrings adorned with certified freshwater pearls, matching bridal ensembles seamlessly.</p>
             </div>
             <div class="ornament-card">
-                <h4>Silver Kandora (ચાંદી કંદોરો)</h4>
-                <p>Traditional chandi waist belts intricately designed with delicate ghunghroo bells and antique filigree links for festive occasions.</p>
-            </div>
-            <div class="ornament-card">
-                <h4>Gents Silver Kada (જેન્ટ્સ કડા)</h4>
-                <p>Heavyweight 925 and 999 fine silver kadas for gentlemen, featuring lion-head (Sher-mukh), chisel carved, and solid royal styles.</p>
+                <h4>Silver Kandora &amp; Gents Silver Kada</h4>
+                <p>Traditional 999/925 chandi waist belts (Kandora / Tagdi) with ghunghroo accents and heavyweight Gents silver kadas in royal carved styles.</p>
             </div>
         </div>
 
@@ -606,6 +606,10 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
             <span class="city-chip"><span class="city-dot"></span>Rajkot</span>
             <span class="city-chip"><span class="city-dot"></span>Gandhinagar</span>
             <span class="city-chip"><span class="city-dot"></span>Bhavnagar</span>
+            <span class="city-chip"><span class="city-dot"></span>Jamnagar</span>
+            <span class="city-chip"><span class="city-dot"></span>Junagadh</span>
+            <span class="city-chip"><span class="city-dot"></span>Anand &amp; Nadiad</span>
+            <span class="city-chip"><span class="city-dot"></span>Bharuch &amp; Navsari</span>
             <a href="jewellers-in-sabarkantha" class="city-chip" style="text-decoration:none;font-weight:600;color:#926c15;"><span class="city-dot"></span>Sabarkantha District (Himatnagar &amp; Idar) &rarr;</a>
             <span class="city-chip"><span class="city-dot"></span>Banaskantha (Palanpur &amp; Ambaji)</span>
             <span class="city-chip"><span class="city-dot"></span>Mehsana</span>

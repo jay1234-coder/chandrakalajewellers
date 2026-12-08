@@ -11,7 +11,7 @@ require_once __DIR__ . '/includes/seo.php';
 header('Content-Type: application/json; charset=UTF-8');
 
 $indexNowKey = 'b7e4c91a2f8d4e6ab3c5d0e9f1a2b3c4';
-$host = 'chandrakalajewellers.in';
+$host = 'www.chandrakalajewellers.in';
 $keyLocation = 'https://' . $host . '/' . $indexNowKey . '.txt';
 
 // Allow only admin session OR one-time query token matching the key

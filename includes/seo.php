@@ -661,6 +661,7 @@ if (!function_exists('cj_speakable_schema')) {
         return [
             '@context' => 'https://schema.org',
             '@type' => 'WebPage',
+            '@id' => $url . '#webpage',
             'url' => $url,
             'speakable' => [
                 '@type' => 'SpeakableSpecification',

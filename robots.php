@@ -65,6 +65,7 @@ Allow: /contact
 Allow: /blog
 Allow: /blog-post
 Allow: /jewellers-in-khedbrahma
+Allow: /jewellers-in-sabarkantha
 Allow: /gold-rate-khedbrahma
 Allow: /top-jewellers-in-gujarat
 Allow: /mcx

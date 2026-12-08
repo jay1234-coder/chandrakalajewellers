@@ -5,7 +5,7 @@
 $activePage = 'follow';
 require_once 'includes/seo.php';
 $b = cj_business_info();
-$siteUrl = 'https://chandrakalajewellers.in';
+$siteUrl = 'https://www.chandrakalajewellers.in';
 $instagramUrl = $b['instagram'];
 $instagramHandle = '@chandra.kalajewellers';
 /* Canonical leave-a-review short link */
@@ -38,7 +38,7 @@ $seo = cj_merge_seo([
             ],
             [
                 'q' => 'How do I open the ChandraKala Jewellers website with a QR code?',
-                'a' => 'Scan the website QR on this page — it opens https://chandrakalajewellers.in. Instagram and Google review QRs are also available.',
+                'a' => 'Scan the website QR on this page — it opens https://www.chandrakalajewellers.in. Instagram and Google review QRs are also available.',
             ],
         ]),
     ],

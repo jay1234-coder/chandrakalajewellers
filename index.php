@@ -22,7 +22,7 @@ if ($isBot) {
     exit;
 }
 
-$canonical = 'https://chandrakalajewellers.in/index1';
+$canonical = 'https://www.chandrakalajewellers.in/index1';
 ?>
 <!DOCTYPE html>
 <html lang="en-IN">
@@ -47,8 +47,8 @@ $canonical = 'https://chandrakalajewellers.in/index1';
         echo '<meta name="yandex-verification" content="' . htmlspecialchars($seoConfig['yandex_verification'], ENT_QUOTES, 'UTF-8') . '">' . "\n";
     }
     ?>
-    <link rel="alternate" type="text/plain" href="https://chandrakalajewellers.in/llms.txt" title="LLM / AI Summary & Live Rates">
-    <link rel="alternate" type="text/plain" href="https://chandrakalajewellers.in/llms-full.txt" title="Full LLM / AI Product Catalog">
+    <link rel="alternate" type="text/plain" href="https://www.chandrakalajewellers.in/llms.txt" title="LLM / AI Summary & Live Rates">
+    <link rel="alternate" type="text/plain" href="https://www.chandrakalajewellers.in/llms-full.txt" title="Full LLM / AI Product Catalog">
     <link rel="manifest" href="manifest.webmanifest">
     <?php include __DIR__ . '/includes/gtm-head.php'; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">

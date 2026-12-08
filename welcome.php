@@ -15,7 +15,7 @@ require_once __DIR__ . '/includes/security.php';
     <title>Welcome | ChandraKala Jewellers — Gold &amp; Silver in Khedbrahma</title>
     <meta name="description" content="Welcome to ChandraKala Jewellers — family-owned gold &amp; silver jewellery store in Khedbrahma, Gujarat. Enter our showroom for 916 gold, silver &amp; live rates.">
     <meta name="robots" content="noindex, follow">
-    <link rel="canonical" href="https://chandrakalajewellers.in/index1">
+    <link rel="canonical" href="https://www.chandrakalajewellers.in/index1">
     <link rel="stylesheet" href="css/tailwind.min.css?v=9">
     <link rel="stylesheet" href="css/style.css?v=9">
     <link rel="stylesheet" href="css/admin-theme.css?v=9">

@@ -88,8 +88,4 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 </channel>
 </rss>
 <?php
-echo str_replace(
-    'https://www.chandrakalajewellers.in',
-    'https://chandrakalajewellers.in',
-    ob_get_clean()
-);
+echo ob_get_clean();

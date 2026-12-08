@@ -22,7 +22,7 @@ $robots = htmlspecialchars((string)($seo['robots'] ?? ''), ENT_QUOTES, 'UTF-8');
 $ogType = htmlspecialchars((string)($seo['og_type'] ?? 'website'), ENT_QUOTES, 'UTF-8');
 $rawOgImage = (string)($seo['og_image'] ?? ($seo['image'] ?? ''));
 if ($rawOgImage === '') {
-    $rawOgImage = function_exists('cj_abs_url') ? cj_abs_url('images/logo.png') : 'https://chandrakalajewellers.in/images/logo.png';
+    $rawOgImage = function_exists('cj_abs_url') ? cj_abs_url('images/logo.png') : 'https://www.chandrakalajewellers.in/images/logo.png';
 }
 $ogImage = htmlspecialchars($rawOgImage, ENT_QUOTES, 'UTF-8');
 $rawOgVideo = (string)($seo['og_video'] ?? ($seo['video'] ?? ''));
@@ -149,7 +149,7 @@ $cjModifiedIso = !empty($seo['modified_iso'])
 <meta property="og:video:width" content="<?= $ogVideoWidth ?>">
 <meta property="og:video:height" content="<?= $ogVideoHeight ?>">
 <?php endif; ?>
-<meta property="og:see_also" content="https://chandrakalajewellers.in/index1">
+<meta property="og:see_also" content="https://www.chandrakalajewellers.in/index1">
 <meta property="business:contact_data:street_address" content="Opp. Bhoomi Complex, Civil Road">
 <meta property="business:contact_data:locality" content="Khedbrahma">
 <meta property="business:contact_data:region" content="Gujarat">

@@ -17,21 +17,26 @@ $rateUpdatedIst = !empty($standard_rates['updated_at'])
     : cj_format_ist(time());
 $todayDateLabel = cj_format_ist(time(), 'd M Y', false);
 
-$gold1g = (float)($standard_rates['gold_rate'] ?? 0);
-$gold10g = $gold1g * 10;
+$gold24k_1g = (float)($standard_rates['gold_rate'] ?? 0);
+$gold24k_10g = $gold24k_1g * 10;
+// 22K (916) jewellery rate: 24K pure rate multiplied by 0.9166
+$gold22k_1g = $gold24k_1g * 0.9166;
+$gold22k_10g = $gold22k_1g * 10;
+$gold1g = $gold24k_1g;
+$gold10g = $gold24k_10g;
 $silver1g = (float)($standard_rates['silver_rate'] ?? 0);
 $silver1kg = $silver1g * 1000;
 $silver925g = (float)($standard_rates['silver_925_rate'] ?? 0);
 $copper1kg = (float)($standard_rates['copper_rate'] ?? 0);
 
-$rateSummaryDesc = $gold1g > 0
-    ? "Today's gold rate in Khedbrahma ({$todayDateLabel}): ₹" . number_format($gold1g, 0) . "/g (₹" . number_format($gold10g, 0) . "/10g). Live 916 gold & silver rates updated in IST at ChandraKala Jewellers, Civil Road, Sabarkantha."
-    : "Today's live 916 gold & silver rates in Khedbrahma at ChandraKala Jewellers. Transparent pricing on Civil Road, Sabarkantha. Call +91 9427080359.";
+$rateSummaryDesc = $gold24k_1g > 0
+    ? "Today's gold rate in Gujarat & Khedbrahma ({$todayDateLabel}): 24K ₹" . number_format($gold24k_1g, 0) . "/g (₹" . number_format($gold24k_10g, 0) . "/10g), 22K 916 ₹" . number_format($gold22k_1g, 0) . "/g. Live IST silver rates at ChandraKala Jewellers."
+    : "Today's live 24K & 22K 916 gold & silver rates in Khedbrahma & Gujarat at ChandraKala Jewellers. Transparent pricing on Civil Road, Sabarkantha. Call +91 9427080359.";
 
 $seo = cj_merge_seo([
-    'title' => "Today's Gold & Silver Rate in Khedbrahma ({$todayDateLabel}) | ChandraKala Jewellers",
+    'title' => "Today's Gold & Silver Rate in Khedbrahma & Gujarat ({$todayDateLabel}) | ChandraKala Jewellers",
     'description' => $rateSummaryDesc,
-    'keywords' => 'gold rate today Khedbrahma, gold rate Sabarkantha, 916 gold rate today Gujarat, 22K gold price Khedbrahma, silver rate today Khedbrahma, sona no bhav Khedbrahma, chandi no bhav Sabarkantha, live gold price Idar Himmatnagar Vadali Ambaji, ChandraKala Jewellers live rate',
+    'keywords' => 'today gold rate in gujarat, 22k gold rate today gujarat, 916 gold rate today gujarat, 24k gold rate today gujarat, gold rate today Khedbrahma, gold rate Sabarkantha, silver rate today gujarat, sona no bhav gujarat, chandi no bhav Sabarkantha, 1 tola gold rate gujarat, ChandraKala Jewellers live rate',
     'canonical' => cj_abs_url('gold-rate-khedbrahma'),
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),
     'schema' => [
@@ -56,7 +61,7 @@ $seo = cj_merge_seo([
 .live-rate-table th, .live-rate-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; }
 .live-rate-table th { background: rgba(212, 175, 55, 0.12); font-weight: 700; color: var(--text-primary, #111); }
 .live-rate-table td.rate-val { font-weight: 700; color: var(--primary-gold-dark, #926c15); font-size: 1.05rem; }
-.rate-ist-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; background: rgba(212, 175, 55, 0.14); color: var(--text-primary, #1f2937); font-weight: 600; margin-top: 8px; }
+.rate-ist-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; padding: 5px 12px; border-radius: 4px; background: rgba(212, 175, 55, 0.14); color: var(--text-primary, #1f2937); font-weight: 600; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -64,8 +69,8 @@ $seo = cj_merge_seo([
 
 <main id="main-content" class="container page-enter">
     <div class="page-hero reveal">
-        <h1>Today’s Gold &amp; Silver Rate in Khedbrahma, Sabarkantha</h1>
-        <p>Live 916 Gold &amp; Silver showroom board rates at ChandraKala Jewellers — Opp. Bhoomi Complex, Civil Road, Khedbrahma.</p>
+        <h1>Today’s Gold &amp; Silver Rate in Khedbrahma &amp; Gujarat</h1>
+        <p>Live 24K Pure &amp; 22K (916) BIS Hallmark Gold &amp; Silver showroom board rates at ChandraKala Jewellers — Civil Road, Khedbrahma, Sabarkantha, Gujarat.</p>
         <div class="rate-ist-badge">Last Updated: <?= htmlspecialchars($rateUpdatedIst) ?></div>
     </div>
 
@@ -79,11 +84,16 @@ $seo = cj_merge_seo([
                 </tr>
             </thead>
             <tbody>
-                <?php if ($show_gold && $gold1g > 0): ?>
+                <?php if ($show_gold && $gold24k_1g > 0): ?>
                 <tr>
-                    <td><strong>Gold (Board Rate / 916 Reference)</strong></td>
-                    <td class="rate-val">₹<?= number_format($gold1g, 2) ?> / g</td>
-                    <td class="rate-val">₹<?= number_format($gold10g, 2) ?> / 10g</td>
+                    <td><strong>24K Pure Gold (999 Bullion)</strong></td>
+                    <td class="rate-val">₹<?= number_format($gold24k_1g, 2) ?> / g</td>
+                    <td class="rate-val">₹<?= number_format($gold24k_10g, 2) ?> / 10g</td>
+                </tr>
+                <tr>
+                    <td><strong>22K Gold (916 BIS Hallmark — 24K &times; 0.9166)</strong></td>
+                    <td class="rate-val">₹<?= number_format($gold22k_1g, 2) ?> / g</td>
+                    <td class="rate-val">₹<?= number_format($gold22k_10g, 2) ?> / 10g</td>
                 </tr>
                 <?php endif; ?>
                 <?php if ($show_silver && $silver1g > 0): ?>
@@ -110,7 +120,7 @@ $seo = cj_merge_seo([
             </tbody>
         </table>
 
-        <p>Looking for <strong>today’s gold rate in Khedbrahma</strong>, <strong>Sabarkantha</strong>, <strong>Idar</strong>, <strong>Himmatnagar</strong>, <strong>Vadali</strong>, or <strong>Ambaji</strong>? <strong>ChandraKala Jewellers</strong> updates board rates directly from our Civil Road showroom so every piece in our online shop reflects live weight-based pricing.</p>
+        <p>Looking for <strong>today’s gold rate in Gujarat</strong>, <strong>Khedbrahma</strong>, <strong>Sabarkantha</strong>, <strong>Idar</strong>, <strong>Himmatnagar</strong>, <strong>Vadali</strong>, or <strong>Ambaji</strong>? <strong>ChandraKala Jewellers</strong> updates board rates directly from our Civil Road showroom so every piece in our online shop reflects live weight-based pricing. Also calculate bullion rates on our <a href="mcx">MCX Gold Rate Calculator</a> or read our <a href="top-jewellers-in-gujarat">Top Jeweller in Gujarat Guide</a> &amp; <a href="jewellers-in-sabarkantha">Sabarkantha District Hub</a>.</p>
         <p>Browse our <a href="gallery?metal_type=gold">916 gold jewellery in stock</a>, explore <a href="gallery?metal_type=silver">all silver &amp; 925 sterling silver designs</a>, request a custom piece from our <a href="Catalogue">138+ design catalogue</a>, or visit us at <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255.</p>
         <p style="margin-top:1.25rem;">
             <a class="btn" href="gallery?metal_type=gold">Shop 916 Gold Jewellery</a>
