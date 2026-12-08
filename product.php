@@ -429,6 +429,9 @@ $seo = cj_merge_seo([
                     <a href="buynow?id=<?= (int)$product['id'] ?>" class="btn">Buy Now!</a>
                 <?php endif; ?>
             </div>
+            <p style="font-size:12px;color:var(--text-secondary,#666);margin:14px 0 0;line-height:1.55;">
+                <strong>Shipping &amp; Exchange:</strong> Shipping details &amp; charges are confirmed on call after booking. No return policy; exchange within 7 days (online) or 15 days in-store.
+            </p>
         </div>
     </div>
 

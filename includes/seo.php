@@ -514,6 +514,11 @@ if (!function_exists('cj_product_schema')) {
                     'name' => 'ChandraKala Jewellers',
                     'url' => cj_abs_url('index1'),
                 ],
+                'hasMerchantReturnPolicy' => [
+                    '@type' => 'MerchantReturnPolicy',
+                    'applicableCountry' => 'IN',
+                    'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted',
+                ],
             ],
         ];
 
