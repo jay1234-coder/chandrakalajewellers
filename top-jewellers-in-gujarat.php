@@ -77,7 +77,7 @@ $pageCanonical = cj_abs_url('top-jewellers-in-gujarat');
 $seo = cj_merge_seo([
     'title' => 'Top Jeweller in Gujarat — ChandraKala Jewellers | Best 916 BIS Gold, Bridal Jewellery & Live Rates',
     'description' => 'ChandraKala Jewellers is a trusted top jeweller in Gujarat for 100% BIS 916 HUID hallmarked gold, traditional Gujarati bridal jewellery, live daily 22K/24K gold rates & insured delivery across Gujarat.',
-    'keywords' => 'top jeweller in gujarat, jeweller in gujarat, top jewellers in gujarat, jewellers in gujarat, best jeweller in gujarat, best jewellers in gujarat, best gold jewellery showroom in gujarat, famous jewellers in gujarat, trusted jeweller in gujarat, 916 hallmarked gold jewellery gujarat, traditional gujarati bridal jewellery, today gold rate in gujarat, 22k gold rate today gujarat, ahmedabad surat vadodara rajkot jeweller, chandrakala jewellers',
+    'keywords' => 'top jeweller in gujarat, jeweller in gujarat, top jewellers in gujarat, jewellers in gujarat, best jeweller in gujarat, best jewellers in gujarat, best gold jewellery showroom in gujarat, famous jewellers in gujarat, trusted jeweller in gujarat, 916 hallmarked gold jewellery gujarat, traditional gujarati bridal jewellery, gold dokiya design with price, gold magmala, hathpan gold, baliya gold, gold butti price, today gold rate in gujarat, 22k gold rate today gujarat, ahmedabad surat vadodara rajkot jeweller, chandrakala jewellers',
     'canonical' => $pageCanonical,
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),
     'schema' => [
@@ -513,24 +513,24 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
 
         <div class="ornament-grid">
             <div class="ornament-card">
-                <h4>Dokiya, Tanmaniya &amp; Jadtar Mangalsutra</h4>
-                <p>Signature 22K gold Dokiya, Tanmaniya, and Jadtar Mangalsutra designs with fine filigree, meenakari accents, and auspicious black beads for Gujarati brides.</p>
+                <h4>Dokiya, Dokiyu, Magmala &amp; Jadtar Mangalsutra</h4>
+                <p>Signature 22K gold Dokiya (Dokiyu), Magmala, Tanmaniya, and Jadtar Mangalsutra designs with fine filigree, meenakari accents, and auspicious black beads for Gujarati brides.</p>
             </div>
             <div class="ornament-card">
-                <h4>Patala, Pichodi &amp; Kundan Bangdi</h4>
-                <p>Authentic Gujarati solid gold wedding bangles (Patala, Pichodi, and Kundan Bangdi) handcrafted in pair sets alongside traditional bridal Choodla pairings.</p>
+                <h4>Patala, Pichodi, Baliya &amp; Kundan Bangdi</h4>
+                <p>Authentic Gujarati solid gold wedding bangles (Patala, Pichodi, and Kundan Bangdi) and traditional gold Baliya handcrafted alongside bridal Choodla pairings.</p>
             </div>
             <div class="ornament-card">
                 <h4>Rani Haar &amp; Chandan Haar</h4>
                 <p>Grand multi-layered 22K bridal gold necklaces, exquisitely styled with peacock emblems and heritage temple craftsmanship for Panetar &amp; Gharchola ensembles.</p>
             </div>
             <div class="ornament-card">
-                <h4>Damini, Maang Tikka, Baajubandh &amp; Hathphool</h4>
-                <p>Traditional Gujarati bridal headgear (Damini / Maang Tikka), armlets (Baajubandh), and hand harnesses (Hathphool) crafted to custom weight specifications.</p>
+                <h4>Hathpan, Damini, Maang Tikka &amp; Baajubandh</h4>
+                <p>Traditional Gujarati 22K gold Hathpan (Hathphool), bridal headgear (Damini / Maang Tikka), and armlets (Baajubandh) crafted to custom weight specifications.</p>
             </div>
             <div class="ornament-card">
-                <h4>Kundan Butti &amp; Jhumki</h4>
-                <p>Antique matte-finish and Kundan earrings adorned with certified freshwater pearls, matching bridal ensembles seamlessly.</p>
+                <h4>Gold Butti, Kundan Butti &amp; Jhumki</h4>
+                <p>22K Gold Butti, antique matte-finish, and Kundan earrings adorned with certified freshwater pearls, matching bridal ensembles seamlessly.</p>
             </div>
             <div class="ornament-card">
                 <h4>Silver Kandora &amp; Gents Silver Kada</h4>

@@ -162,6 +162,7 @@ $seo = cj_merge_seo([
                     : 'https://schema.org/PreOrder'),
             'aggregate_count' => $reviewStats['count'],
             'aggregate_avg' => $reviewStats['avg'],
+            'reviews' => $reviews ?? [],
         ]),
         cj_breadcrumb_schema([
             ['name' => 'Home', 'url' => cj_abs_url('index1')],

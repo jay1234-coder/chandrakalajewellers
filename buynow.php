@@ -70,6 +70,8 @@ $message = rawurlencode("Hello, I would like to buy the following item:\n\n*Prod
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://www.chandrakalajewellers.in/product?id=<?= (int)$id ?>">
     <?php include 'includes/gtm-head.php'; ?>
     <title>Buy Now - <?= $productName ?> - ChandraKala Jewellers</title>
     <link rel="stylesheet" href="css/tailwind.min.css?v=9">

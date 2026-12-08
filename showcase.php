@@ -27,6 +27,8 @@ if ($reel && isset($_GET['embed']) && $_GET['embed'] === '1') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="<?= $embedSiteUrl ?>">
 <title><?= htmlspecialchars(cj_reel_seo_title($reel), ENT_QUOTES, 'UTF-8') ?></title>
 <style>
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#07080c; display:flex; align-items:center; justify-content:center; }

@@ -500,6 +500,7 @@ if (!function_exists('cj_product_schema')) {
                 'url' => $url,
                 'price' => $priceStr,
                 'priceCurrency' => 'INR',
+                'validFrom' => function_exists('cj_format_ist_iso') ? cj_format_ist_iso() : date('c'),
                 'priceValidUntil' => date('Y-m-d', strtotime('+30 days')),
                 'availability' => $availability,
                 'itemCondition' => 'https://schema.org/NewCondition',
@@ -539,6 +540,38 @@ if (!function_exists('cj_product_schema')) {
                 'bestRating' => '5',
                 'worstRating' => '1',
             ];
+        }
+
+        if (!empty($product['reviews']) && is_array($product['reviews'])) {
+            $revSchemas = [];
+            foreach (array_slice($product['reviews'], 0, 5) as $rev) {
+                $rRating = (int)($rev['rating'] ?? 0);
+                $rAuthor = trim((string)($rev['customer_name'] ?? ''));
+                $rBody = trim((string)($rev['comment'] ?? ''));
+                if ($rRating < 1 || $rRating > 5 || $rAuthor === '') {
+                    continue;
+                }
+                $revItem = [
+                    '@type' => 'Review',
+                    'author' => [
+                        '@type' => 'Person',
+                        'name' => cj_schema_text($rAuthor, 'Customer'),
+                    ],
+                    'reviewRating' => [
+                        '@type' => 'Rating',
+                        'ratingValue' => (string)$rRating,
+                        'bestRating' => '5',
+                        'worstRating' => '1',
+                    ],
+                ];
+                if ($rBody !== '') {
+                    $revItem['reviewBody'] = cj_schema_text($rBody);
+                }
+                $revSchemas[] = $revItem;
+            }
+            if (!empty($revSchemas)) {
+                $schema['review'] = $revSchemas;
+            }
         }
 
         return $schema;
