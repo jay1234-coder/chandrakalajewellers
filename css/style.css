@@ -2742,17 +2742,16 @@ img.cj-lazy-img.is-loaded,
         display: none;
     }
 
-    /* Time-based greeting card */
+    /* Time-based greeting card (instant LCP paint, no opacity-0 delay) */
     .app-greeting {
         display: block;
         margin: 0 0 18px;
         padding: 16px 16px 14px;
-        border-radius: 18px;
+        border-radius: 12px;
         background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #3f3a2a 100%);
         color: #fff;
         position: relative;
         overflow: hidden;
-        animation: greetingIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .app-greeting::before {
@@ -2834,13 +2833,13 @@ img.cj-lazy-img.is-loaded,
         display: none !important;
     }
 
-    /* Page enter — opacity only so fixed overlays (shop filters) stay viewport-fixed */
+    /* Instant container paint for zero LCP delay */
     main.container {
-        animation: pageRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: none;
     }
 
     main.container.shop-page {
-        animation: pageRiseFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: none;
         overflow-x: visible;
     }
 }

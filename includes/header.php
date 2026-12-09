@@ -12,7 +12,7 @@ if (!isset($activePage)) {
 <header class="header" id="siteHeader">
     <div class="header-content">
         <a href="index1" class="logo-container">
-            <img src="images/logo.png" alt="ChandraKala Jewellers" class="header-logo" width="40" height="40" decoding="async" fetchpriority="high">
+            <img src="images/logo-header.webp" alt="ChandraKala Jewellers" class="header-logo" width="40" height="40" decoding="async" fetchpriority="high">
             <div class="logo-text">
                 <span class="site-brand">ChandraKala</span>
                 <span class="site-brand-full">ChandraKala Jewellers</span>

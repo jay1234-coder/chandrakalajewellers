@@ -6,7 +6,7 @@
  */
 require_once __DIR__ . '/seo.php';
 $cjFontUrl = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap';
-$cjAssetVer = '13';
+$cjAssetVer = '14';
 
 if (!defined('CJ_CHARSET_SET')) {
     define('CJ_CHARSET_SET', true);
@@ -122,8 +122,12 @@ body {
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link rel="preload" href="css/style.min.css?v=<?= $cjAssetVer ?>" as="style">
 <link rel="stylesheet" href="css/style.min.css?v=<?= $cjAssetVer ?>">
+<link rel="stylesheet" href="css/tailwind.min.css?v=<?= $cjAssetVer ?>" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/admin-theme.css?v=<?= $cjAssetVer ?>" media="print" onload="this.media='all'">
+<noscript>
 <link rel="stylesheet" href="css/tailwind.min.css?v=<?= $cjAssetVer ?>">
 <link rel="stylesheet" href="css/admin-theme.css?v=<?= $cjAssetVer ?>">
+</noscript>
 <link rel="preload" as="style" href="<?= htmlspecialchars($cjFontUrl, ENT_QUOTES, 'UTF-8') ?>">
 <link rel="stylesheet" href="<?= htmlspecialchars($cjFontUrl, ENT_QUOTES, 'UTF-8') ?>" media="print" onload="this.media='all'">
 <noscript>
