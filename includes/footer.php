@@ -18,6 +18,7 @@
                 <li><a href="top-jewellers-in-gujarat">Top Jeweller in Gujarat</a></li>
                 <li><a href="mcx">MCX Gold Calculator</a></li>
                 <li><a href="follow-us">Follow Us &amp; Reviews</a></li>
+                <li><a href="track-order">Track Order</a></li>
                 <?php if (function_exists('cj_feature') && cj_feature('feat_customer_accounts')): ?>
                 <li><a href="account">My account</a></li>
                 <?php endif; ?>

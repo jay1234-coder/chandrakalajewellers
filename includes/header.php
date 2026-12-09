@@ -27,6 +27,7 @@ if (!isset($activePage)) {
                 <a href="Catalogue" class="<?= $activePage === 'catalogue' ? 'active-link' : '' ?>">Catalogue</a>
                 <a href="reels" class="<?= $activePage === 'reels' ? 'active-link' : '' ?>">Reels</a>
                 <a href="about" class="<?= $activePage === 'about' ? 'active-link' : '' ?>">About</a>
+                <a href="track-order" class="<?= $activePage === 'track' ? 'active-link' : '' ?>">Track Order</a>
                 <a href="contact" class="<?= $activePage === 'contact' ? 'active-link' : '' ?>">Contact</a>
                 <a href="blog" class="<?= $activePage === 'blog' ? 'active-link' : '' ?>">Blog</a>
             </nav>

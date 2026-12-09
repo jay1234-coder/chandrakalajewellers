@@ -82,7 +82,20 @@ $seo = cj_merge_seo([
             <p class="text-sm text-gray-500 mb-2">Order <strong><?= htmlspecialchars($order_no) ?></strong> is held for 24 hours. Pay at the shop or message us on WhatsApp to complete.</p>
         <?php endif; ?>
         <?php if (!$closed): ?>
-        <p class="text-xs text-gray-400 mb-6">Save this order number. These pieces are locked for you.</p>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5 text-left">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 m-0">Your Receipt Number</p>
+                    <p id="receiptNoText" class="text-lg font-extrabold font-mono text-gray-900 m-0"><?= htmlspecialchars($order_no) ?></p>
+                </div>
+                <button type="button" id="copyReceiptBtn" onclick="copyReceiptNo()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+                    Copy Receipt #
+                </button>
+            </div>
+            <p class="text-xs text-amber-900 mt-2 mb-0 leading-relaxed">
+                <strong>Please take a screenshot or save this Receipt Number.</strong> If you haven't created an account, you can check your live order status anytime using your Mobile Number + Receipt Number on our <a href="track-order?ref=<?= urlencode($order_no) ?>" class="underline font-bold">Track Order</a> page.
+            </p>
+        </div>
         <?php else: ?>
         <p class="text-xs text-gray-400 mb-6">This order number is closed. Stock has been released.</p>
         <?php endif; ?>
@@ -152,7 +165,10 @@ $seo = cj_merge_seo([
                 </svg>
                 <?= $paid ? 'Share on WhatsApp' : 'Message the shop' ?>
             </a>
-            <a href="gallery" class="text-xs text-gray-500 hover:text-amber-500 font-semibold transition-colors duration-150 mt-2">Continue shopping</a>
+            <a href="track-order?ref=<?= urlencode($order_no) ?>" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-xl transition-colors duration-200 text-sm text-center border border-gray-200">
+                Track Order Status &rarr;
+            </a>
+            <a href="gallery" class="text-xs text-gray-500 hover:text-amber-500 font-semibold transition-colors duration-150 mt-1">Continue shopping</a>
         </div>
     </div>
 </main>
@@ -160,8 +176,18 @@ $seo = cj_merge_seo([
 <?php include 'includes/footer.php'; ?>
 
     <script>
+        function copyReceiptNo() {
+            var txt = <?= json_encode($order_no) ?>;
+            var btn = document.getElementById('copyReceiptBtn');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(function () {
+                    if (btn) btn.textContent = 'Copied ✓';
+                }).catch(function () {});
+            }
+        }
         document.addEventListener('DOMContentLoaded', () => {
             localStorage.removeItem('cart');
+            try { localStorage.setItem('cj_last_receipt', <?= json_encode($order_no) ?>); } catch (e) {}
             if (typeof updateCartCount === 'function') updateCartCount();
         });
     </script>
