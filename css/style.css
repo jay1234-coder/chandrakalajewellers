@@ -5275,6 +5275,85 @@ html[data-theme="dark"] .gujarat-delivery-actions .btn-whatsapp-tour {
     }
 }
 
+/* ── Smart Add-to-Cart Toast Link, Button Animation & Duplicate Modal ── */
+.toast-link {
+    margin-left: 10px;
+    font-weight: 700;
+    color: #b45309;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+.btn.is-added {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+    color: #fff !important;
+    transform: scale(1.03);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.cj-cart-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+}
+.cj-cart-modal {
+    background: var(--bg-card, #ffffff);
+    color: var(--text-primary, #111827);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    max-width: 390px;
+    width: 100%;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+}
+.cj-cart-modal-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 12px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.12);
+    color: #b45309;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cj-cart-modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+}
+.cj-cart-modal-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #4b5563);
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+.cj-cart-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+.cj-dup-cancel-btn {
+    background: transparent;
+    border: 1px solid var(--border-color, #d1d5db);
+    color: var(--text-secondary, #4b5563);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+html[data-theme="dark"] .toast-link {
+    color: #fde68a;
+}
+
 
 
 

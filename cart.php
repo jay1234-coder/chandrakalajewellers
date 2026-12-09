@@ -111,21 +111,8 @@ $seo = cj_merge_seo([
                     <a href="gallery" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-2.5 rounded-full transition-all duration-200">Start Shopping</a>
                 </div>
 
-                <div class="overflow-x-auto rounded-lg border border-gray-100 hidden" id="cart-table-wrapper">
-                    <table id="cart-table" class="min-w-full divide-y divide-gray-100">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Product</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Weight</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Metal</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Price</th>
-                                <th scope="col" class="px-6 py-3 class=text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="cart-body" class="bg-white divide-y divide-gray-100">
-                            <!-- Items inserted dynamically -->
-                        </tbody>
-                    </table>
+                <div id="cart-items-list" class="space-y-3 hidden" aria-live="polite">
+                    <!-- Responsive cards inserted dynamically (zero horizontal scroll on mobile) -->
                 </div>
             </div>
             
@@ -136,19 +123,25 @@ $seo = cj_merge_seo([
                     <span>Subtotal</span>
                     <span id="cart-subtotal" class="font-medium text-gray-900">₹ 0</span>
                 </div>
-                <div class="flex justify-between mb-3 text-sm text-gray-600">
-                    <span>Delivery Charges</span>
-                    <span class="text-green-600 font-semibold uppercase text-xs tracking-wider">Free Delivery</span>
+                <div class="flex justify-between items-start gap-2 mb-3 text-sm text-gray-600">
+                    <span>Shipping</span>
+                    <span class="text-right text-amber-700 font-semibold text-xs">Confirmed on call after booking</span>
                 </div>
                 <hr class="my-4 border-gray-100">
-                <div class="flex justify-between mb-6 text-lg font-bold text-gray-900">
-                    <span>Grand Total</span>
+                <div class="flex justify-between mb-4 text-lg font-bold text-gray-900">
+                    <span>Estimated Total</span>
                     <span id="cart-total" class="text-amber-600">₹ 0</span>
                 </div>
-                <button class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-sm hover:shadow text-center tracking-wide" onclick="proceedToCheckout()">
+                <p class="text-[11px] text-gray-500 mb-4 leading-relaxed">
+                    No cash return policy; exchange within 7 days (online) or 15 days in-store.
+                </p>
+                <button id="proceed-checkout-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 px-6 rounded-lg transition-all duration-200 shadow-sm hover:shadow text-center tracking-wide" onclick="proceedToCheckout()">
                     Proceed to Checkout
                 </button>
-                <button class="w-full mt-3 bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold py-2.5 px-6 rounded-xl transition-colors duration-200 text-center text-sm border border-gray-200/60" onclick="window.location.href='gallery'">
+                <a id="cart-whatsapp-btn" href="https://wa.me/919427080359" target="_blank" rel="noopener" class="w-full mt-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 text-center text-sm block">
+                    Enquire / Book Cart on WhatsApp
+                </a>
+                <button class="w-full mt-3 bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold py-2.5 px-6 rounded-lg transition-colors duration-200 text-center text-sm border border-gray-200/60" onclick="window.location.href='gallery'">
                     &larr; Continue Shopping
                 </button>
             </div>
@@ -213,20 +206,20 @@ $seo = cj_merge_seo([
         document.getElementById('customAlertModal').classList.add('hidden');
     }
 
-    // Function to load cart items
+    // Function to load cart items (responsive mobile cards, zero horizontal scroll)
     async function loadCartItems() {
         const cart = JSON.parse(localStorage.getItem('cart')) || [];
-        const cartTableWrapper = document.getElementById('cart-table-wrapper');
+        const cartList = document.getElementById('cart-items-list');
         const emptyCartMessage = document.getElementById('empty-cart');
         const loadingMessage = document.getElementById('loading-message');
         const summaryBox = document.getElementById('summary-box');
-        const tbody = document.getElementById('cart-body');
-        
-        tbody.innerHTML = ''; // Clear
+        const waBtn = document.getElementById('cart-whatsapp-btn');
+
+        cartList.innerHTML = '';
         loadingMessage.classList.remove('hidden');
 
         if (cart.length === 0) {
-            cartTableWrapper.classList.add('hidden');
+            cartList.classList.add('hidden');
             summaryBox.classList.add('hidden');
             emptyCartMessage.classList.remove('hidden');
             loadingMessage.classList.add('hidden');
@@ -241,52 +234,81 @@ $seo = cj_merge_seo([
             const data = await response.json();
 
             if (data.length === 0) {
-                cartTableWrapper.classList.add('hidden');
+                cartList.classList.add('hidden');
                 summaryBox.classList.add('hidden');
                 emptyCartMessage.classList.remove('hidden');
             } else {
-                cartTableWrapper.classList.remove('hidden');
+                cartList.classList.remove('hidden');
                 summaryBox.classList.remove('hidden');
                 emptyCartMessage.classList.add('hidden');
-                
+
                 let subtotal = 0;
                 let hasSoldOut = false;
+                const waLines = [];
+
                 data.forEach(item => {
                     const soldOut = Number(item.is_sold_out) === 1;
+                    const qty = Math.max(1, Number(item.qty) || 1);
+                    const unitPrice = parseFloat(item.final_price) || 0;
+                    const lineTotal = unitPrice * qty;
                     if (soldOut) hasSoldOut = true;
-                    else subtotal += parseFloat(item.final_price);
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-gray-50/50 transition-colors duration-150" + (soldOut ? " opacity-70" : "");
-                    tr.innerHTML = `
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 flex items-center">
-                            <img src="${item.thumb || ('uploads/' + item.image)}" alt="${item.name}" class="w-12 h-12 object-cover rounded-lg border border-gray-100 shadow-sm mr-4" loading="lazy" decoding="async" width="48" height="48">
-                            <span class="font-semibold text-gray-800">${item.name}${soldOut ? ' <span class="text-rose-600 text-xs font-bold ml-1">Sold Out</span>' : ''}</span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${parseFloat(item.weight).toFixed(2)} g</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800">
-                                ${item.metal_type.replace('_', ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">${soldOut ? '—' : '₹ ' + Math.round(parseFloat(item.final_price)).toLocaleString('en-IN')}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                            <button class="bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-4 py-1.5 rounded-lg transition-colors duration-150 text-xs border border-red-100" onclick="removeFromCart(${item.id})">Remove</button>
-                        </td>
+                    else subtotal += lineTotal;
+
+                    const metalLabel = item.metal_type.replace('_', ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                    if (!soldOut) {
+                        waLines.push(`${item.name} (Qty: ${qty}, ${parseFloat(item.weight).toFixed(2)}g ${metalLabel}) - ₹${Math.round(lineTotal).toLocaleString('en-IN')}`);
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-gray-200/80 bg-white shadow-sm" + (soldOut ? " opacity-70" : "");
+                    card.innerHTML = `
+                        <div class="flex items-start gap-3.5 min-w-0">
+                            <a href="product?id=${item.id}" class="shrink-0">
+                                <img src="${item.thumb || ('uploads/' + item.image)}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg border border-gray-100 shadow-sm" loading="lazy" decoding="async" width="64" height="64">
+                            </a>
+                            <div class="min-w-0 flex-1">
+                                <a href="product?id=${item.id}" class="font-semibold text-gray-900 hover:text-amber-600 text-sm sm:text-base block break-words leading-snug">
+                                    ${item.name}${soldOut ? ' <span class="text-rose-600 text-xs font-bold ml-1">Sold Out</span>' : ''}
+                                </a>
+                                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-gray-500">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-medium">${metalLabel}</span>
+                                    <span>${parseFloat(item.weight).toFixed(2)} g</span>
+                                    ${qty > 1 && !soldOut ? `<span>&bull; ₹${Math.round(unitPrice).toLocaleString('en-IN')} each</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+                            <div class="inline-flex items-center border border-gray-200 rounded-lg bg-gray-50">
+                                <button type="button" class="px-2.5 py-1 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-l-lg" onclick="changeCartQty(${item.id}, -1)" aria-label="Decrease quantity">&minus;</button>
+                                <span class="px-3 py-1 text-xs font-bold text-gray-900">${qty}</span>
+                                <button type="button" class="px-2.5 py-1 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-r-lg" onclick="changeCartQty(${item.id}, 1)" aria-label="Increase quantity">+</button>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm sm:text-base font-bold text-gray-900">${soldOut ? '—' : '₹ ' + Math.round(lineTotal).toLocaleString('en-IN')}</div>
+                                <button type="button" class="text-xs text-rose-600 hover:text-rose-700 font-semibold mt-0.5" onclick="removeFromCart(${item.id})">Remove</button>
+                            </div>
+                        </div>
                     `;
-                    tbody.appendChild(tr);
+                    cartList.appendChild(card);
                 });
-                
+
                 document.getElementById('cart-subtotal').innerText = '₹ ' + Math.round(subtotal).toLocaleString('en-IN');
                 document.getElementById('cart-total').innerText = '₹ ' + Math.round(subtotal).toLocaleString('en-IN');
-                const checkoutBtn = document.querySelector('a[href="checkout"], a[href*="checkout"]');
+
+                if (waBtn && waLines.length > 0) {
+                    const waText = encodeURIComponent("Namaste ChandraKala Jewellers! I would like to enquire / book my cart:\n" + waLines.join("\n") + "\nEstimated Total: ₹" + Math.round(subtotal).toLocaleString('en-IN'));
+                    waBtn.href = "https://wa.me/919427080359?text=" + waText;
+                }
+
+                const checkoutBtn = document.getElementById('proceed-checkout-btn');
                 if (checkoutBtn) {
                     if (hasSoldOut || subtotal <= 0) {
-                        checkoutBtn.classList.add('pointer-events-none', 'opacity-50');
-                        checkoutBtn.setAttribute('aria-disabled', 'true');
+                        checkoutBtn.disabled = true;
+                        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
                         if (hasSoldOut) checkoutBtn.title = 'Remove sold-out items before checkout';
                     } else {
-                        checkoutBtn.classList.remove('pointer-events-none', 'opacity-50');
-                        checkoutBtn.removeAttribute('aria-disabled');
+                        checkoutBtn.disabled = false;
+                        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
                         checkoutBtn.removeAttribute('title');
                     }
                 }
@@ -294,12 +316,35 @@ $seo = cj_merge_seo([
         } catch (error) {
             console.error('Error fetching cart items:', error);
             showCustomAlert('Failed to load cart items. Please try again.');
-            cartTableWrapper.classList.add('hidden');
+            cartList.classList.add('hidden');
             summaryBox.classList.add('hidden');
             emptyCartMessage.classList.remove('hidden');
             emptyCartMessage.innerHTML = '<p class="text-red-500">Failed to load cart items. Please refresh the page.</p>';
         } finally {
             loadingMessage.classList.add('hidden');
+        }
+    }
+
+    function changeCartQty(id, delta) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const pid = Number(id);
+        if (delta > 0) {
+            cart.push(pid);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            if (typeof updateCartCount === 'function') updateCartCount();
+            loadCartItems();
+        } else if (delta < 0) {
+            const idx = cart.findIndex(item => Number(item) === pid);
+            if (idx === -1) return;
+            const currentCount = cart.filter(item => Number(item) === pid).length;
+            if (currentCount <= 1) {
+                removeFromCart(id);
+                return;
+            }
+            cart.splice(idx, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            if (typeof updateCartCount === 'function') updateCartCount();
+            loadCartItems();
         }
     }
 

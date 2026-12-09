@@ -6,6 +6,7 @@
 require_once dirname(__DIR__) . '/config/db.php';
 require_once dirname(__DIR__) . '/includes/auth.php';
 require_once dirname(__DIR__) . '/includes/orders.php';
+require_once dirname(__DIR__) . '/includes/img-helper.php';
 require_once dirname(__DIR__) . '/includes/activity-log.php';
 require_once dirname(__DIR__) . '/includes/crypto.php';
 
@@ -130,7 +131,7 @@ $itemStockMap = [];
 if ($orders) {
     $oids = array_map(static function ($o) { return (int) $o['id']; }, $orders);
     $in = implode(',', $oids);
-    $ir = $conn->query("SELECT oi.*, ji.is_sold_out FROM order_items oi LEFT JOIN jewellery_items ji ON ji.id = oi.product_id WHERE oi.order_id IN ($in)");
+    $ir = $conn->query("SELECT oi.*, ji.is_sold_out, ji.image AS product_image, ji.metal_type AS product_metal FROM order_items oi LEFT JOIN jewellery_items ji ON ji.id = oi.product_id WHERE oi.order_id IN ($in)");
     if ($ir) {
         while ($it = $ir->fetch_assoc()) {
             $oidKey = (int) $it['order_id'];
@@ -280,9 +281,42 @@ include dirname(__DIR__) . '/includes/admin-shell-start.php';
                     <p class="text-[11px] text-gray-400 mt-1">Razorpay: <?= htmlspecialchars((string) $o['razorpay_payment_id']) ?></p>
                 <?php endif; ?>
 
-                <ul class="mt-3 text-sm text-gray-700 space-y-1 bg-gray-50/60 p-3 rounded-xl border border-gray-100">
-                    <?php foreach ($lines as $line): ?>
-                        <li><?= htmlspecialchars($line['product_name']) ?> · <?= htmlspecialchars((string) $line['weight']) ?> g · ₹<?= number_format((float) $line['unit_price'], 0) ?></li>
+                <ul class="mt-3 text-sm text-gray-700 space-y-2 bg-gray-50/60 p-3 rounded-xl border border-gray-100">
+                    <?php foreach ($lines as $line):
+                        $lPid = (int)($line['product_id'] ?? 0);
+                        $lImg = trim((string)($line['product_image'] ?? ''));
+                        $lThumb = $lImg !== '' ? cj_img_url($lImg, 120) : '';
+                    ?>
+                        <li class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <?php if ($lThumb !== ''): ?>
+                                    <a href="/product?id=<?= $lPid ?>" target="_blank" rel="noopener" class="shrink-0">
+                                        <img src="<?= htmlspecialchars($lThumb, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($line['product_name']) ?>" class="w-11 h-11 object-cover rounded-lg border border-gray-200 bg-white" loading="lazy" width="44" height="44">
+                                    </a>
+                                <?php endif; ?>
+                                <div class="min-w-0">
+                                    <?php if ($lPid > 0): ?>
+                                        <a href="/product?id=<?= $lPid ?>" target="_blank" rel="noopener" class="font-semibold text-gray-900 hover:text-amber-700 underline decoration-amber-400/60 break-words">
+                                            <?= htmlspecialchars($line['product_name']) ?>
+                                        </a>
+                                    <?php else: ?>
+                                        <span class="font-semibold text-gray-900"><?= htmlspecialchars($line['product_name']) ?></span>
+                                    <?php endif; ?>
+                                    <div class="text-xs text-gray-500">
+                                        <?= htmlspecialchars((string) $line['weight']) ?> g &middot; ₹<?= number_format((float) $line['unit_price'], 0) ?>
+                                        <?php if (!empty($line['product_metal'])): ?>
+                                            &middot; <?= htmlspecialchars(ucfirst(str_replace('_', ' ', (string)$line['product_metal']))) ?>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php if ($lPid > 0): ?>
+                                <div class="flex items-center gap-2 shrink-0 text-[11px] font-semibold">
+                                    <a href="/product?id=<?= $lPid ?>" target="_blank" rel="noopener" class="px-2 py-1 rounded border border-gray-200 bg-white hover:bg-gray-50 text-gray-700">View</a>
+                                    <a href="/admin/edit.php?id=<?= $lPid ?>" target="_blank" rel="noopener" class="px-2 py-1 rounded border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800">Edit</a>
+                                </div>
+                            <?php endif; ?>
+                        </li>
                     <?php endforeach; ?>
                 </ul>
 
@@ -306,6 +340,12 @@ include dirname(__DIR__) . '/includes/admin-shell-start.php';
                     <?php endif; ?>
                 <?php elseif ($o['status'] === 'confirmed'):
                     $isMarkedSold = !empty($itemStockMap[$oid]);
+                    $custWaDigits = preg_replace('/\D+/', '', (string)($o['customer_phone'] ?? ''));
+                    if (strlen($custWaDigits) === 10) {
+                        $custWaDigits = '91' . $custWaDigits;
+                    }
+                    $confirmedItemsStr = implode(', ', array_map(static fn($l) => (string)$l['product_name'], $lines));
+                    $confirmMsg = rawurlencode("Namaste " . ($o['customer_name'] ?: 'Customer') . "! Your order #{$o['order_no']} ({$confirmedItemsStr}) at ChandraKala Jewellers is CONFIRMED. View details: https://www.chandrakalajewellers.in/success?ref=" . urlencode((string)$o['order_no']) . "\nWe will coordinate shipping/pickup details with you shortly.");
                 ?>
                     <form method="post" class="mt-3 flex flex-wrap items-center gap-2">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
@@ -319,6 +359,11 @@ include dirname(__DIR__) . '/includes/admin-shell-start.php';
                         <button type="submit" class="text-[11px] font-semibold px-3 py-1 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-700">
                             <?= $isMarkedSold ? 'Mark Available Again' : 'Mark as Sold Out' ?>
                         </button>
+                        <?php if ($custWaDigits !== ''): ?>
+                        <a href="https://wa.me/<?= htmlspecialchars($custWaDigits, ENT_QUOTES, 'UTF-8') ?>?text=<?= $confirmMsg ?>" target="_blank" rel="noopener" class="text-[11px] font-bold px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white">
+                            Notify Customer on WhatsApp &rarr;
+                        </a>
+                        <?php endif; ?>
                     </form>
                 <?php endif; ?>
                 <?php if (function_exists('cj_admin_can_refund') && cj_admin_can_refund() && cj_order_can_refund($o)): ?>

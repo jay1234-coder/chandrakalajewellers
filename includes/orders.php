@@ -263,6 +263,26 @@ if (!function_exists('cj_confirm_order')) {
             $conn->commit();
             require_once __DIR__ . '/mailer.php';
             cj_send_order_invoice($conn, $orderId);
+            if (is_file(__DIR__ . '/push.php')) {
+                try {
+                    require_once __DIR__ . '/push.php';
+                    $ordFetch = $conn->query('SELECT order_no, customer_name FROM orders WHERE id = ' . (int)$orderId . ' LIMIT 1');
+                    $ordRow = $ordFetch ? $ordFetch->fetch_assoc() : null;
+                    if ($ordRow && function_exists('cj_queue_push')) {
+                        $ordRef = (string)$ordRow['order_no'];
+                        cj_queue_push(
+                            $conn,
+                            'Order #' . $ordRef . ' Confirmed',
+                            'Your order at ChandraKala Jewellers is confirmed. Tap to view your order details.',
+                            'customer',
+                            'success?ref=' . urlencode($ordRef),
+                            'system'
+                        );
+                    }
+                } catch (Throwable $pushErr) {
+                    error_log('cj_confirm_order push: ' . $pushErr->getMessage());
+                }
+            }
             return true;
         } catch (Throwable $e) {
             $conn->rollback();
@@ -350,6 +370,26 @@ if (!function_exists('cj_mark_order_paid')) {
             $conn->commit();
             require_once __DIR__ . '/mailer.php';
             cj_send_order_invoice($conn, $orderId);
+            if (is_file(__DIR__ . '/push.php')) {
+                try {
+                    require_once __DIR__ . '/push.php';
+                    $ordFetch = $conn->query('SELECT order_no, customer_name FROM orders WHERE id = ' . (int)$orderId . ' LIMIT 1');
+                    $ordRow = $ordFetch ? $ordFetch->fetch_assoc() : null;
+                    if ($ordRow && function_exists('cj_queue_push')) {
+                        $ordRef = (string)$ordRow['order_no'];
+                        cj_queue_push(
+                            $conn,
+                            'Order #' . $ordRef . ' Confirmed',
+                            'Your order at ChandraKala Jewellers is confirmed. Tap to view your order details.',
+                            'customer',
+                            'success?ref=' . urlencode($ordRef),
+                            'system'
+                        );
+                    }
+                } catch (Throwable $pushErr) {
+                    error_log('cj_confirm_order push: ' . $pushErr->getMessage());
+                }
+            }
             return true;
         } catch (Throwable $e) {
             $conn->rollback();

@@ -274,15 +274,16 @@ $seo = cj_merge_seo([
                 summaryTableWrapper.classList.remove('hidden');
                 
                 data.forEach(item => {
-                    const finalPrice = Math.round(parseFloat(item.final_price));
+                    const qty = Math.max(1, Number(item.qty) || 1);
+                    const finalPrice = Math.round((parseFloat(item.final_price) || 0) * qty);
                     total += finalPrice;
 
                     const tr = document.createElement('tr');
                     tr.className = "hover:bg-gray-50/50 transition-colors duration-150";
                     tr.innerHTML = `
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 flex items-center">
+                        <td class="px-6 py-4 text-sm text-gray-900 flex items-center">
                             <img src="${item.thumb || ('uploads/' + item.image)}" alt="${item.name}" class="w-10 h-10 object-cover rounded-lg border border-gray-100 mr-3 shadow-sm" loading="lazy" decoding="async" width="40" height="40">
-                            <span class="font-medium text-gray-800">${item.name}</span>
+                            <span class="font-medium text-gray-800">${item.name}${qty > 1 ? ' <span class="text-xs text-amber-700 font-bold">(×' + qty + ')</span>' : ''}</span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${parseFloat(item.weight).toFixed(2)} g</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-800">₹ ${finalPrice.toLocaleString('en-IN')}</td>

@@ -129,7 +129,7 @@
         }
     }
 
-    function showToast(message) {
+    function showToast(message, showCartLink) {
         let container = document.getElementById('toast-container');
         if (!container) {
             container = document.createElement('div');
@@ -140,8 +140,15 @@
         const toast = document.createElement('div');
         toast.className = 'toast';
         toast.innerHTML =
-            '<svg style="width: 18px; height: 18px; flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span></span>';
-        toast.querySelector('span').textContent = message;
+            '<svg style="width: 18px; height: 18px; flex-shrink: 0; color: #16a34a;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span class="toast-msg"></span>';
+        toast.querySelector('.toast-msg').textContent = message;
+        if (showCartLink) {
+            var link = document.createElement('a');
+            link.href = 'cart';
+            link.className = 'toast-link';
+            link.textContent = 'View Cart →';
+            toast.appendChild(link);
+        }
         container.appendChild(toast);
 
         setTimeout(function () {
@@ -149,22 +156,89 @@
             setTimeout(function () {
                 toast.remove();
             }, 300);
-        }, 3000);
+        }, 3400);
+    }
+
+    function animateAddBtn(productId) {
+        var btns = document.querySelectorAll('button[onclick*="addToCart(' + productId + ',"], button[onclick*="addToCart(' + productId + ')"]');
+        btns.forEach(function (btn) {
+            if (btn.dataset.cjAdding === '1') return;
+            var origText = btn.textContent;
+            btn.dataset.cjAdding = '1';
+            btn.classList.add('is-added');
+            btn.textContent = 'Added ✓';
+            setTimeout(function () {
+                btn.classList.remove('is-added');
+                btn.textContent = origText;
+                delete btn.dataset.cjAdding;
+            }, 1400);
+        });
+    }
+
+    function commitAddToCart(productId, productName, newQty) {
+        var cart = getCart();
+        cart.push(Number(productId));
+        localStorage.setItem('cart', JSON.stringify(cart));
+        try { localStorage.setItem('cart_saved_at', String(Date.now())); } catch (e) {}
+        animateAddBtn(productId);
+        updateCartCount();
+        pulseCartTab();
+        pingAbandonedCart();
+        var msg = newQty > 1
+            ? '"' + productName + '" added (Qty: ' + newQty + ')'
+            : '"' + productName + '" added to cart!';
+        showToast(msg, true);
+    }
+
+    function showDuplicateCartModal(productId, productName, existingQty) {
+        var existing = document.getElementById('cjCartDupModal');
+        if (existing) existing.remove();
+
+        var modal = document.createElement('div');
+        modal.id = 'cjCartDupModal';
+        modal.className = 'cj-cart-modal-backdrop';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+
+        modal.innerHTML =
+            '<div class="cj-cart-modal">' +
+                '<div class="cj-cart-modal-icon" aria-hidden="true">' +
+                    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+                '</div>' +
+                '<h3 class="cj-cart-modal-title">Already in Your Cart</h3>' +
+                '<p class="cj-cart-modal-text"></p>' +
+                '<div class="cj-cart-modal-actions">' +
+                    '<button type="button" class="btn cj-dup-add-btn">Add +1 More</button>' +
+                    '<a href="cart" class="btn btn-secondary">View Cart</a>' +
+                    '<button type="button" class="cj-dup-cancel-btn">Cancel</button>' +
+                '</div>' +
+            '</div>';
+
+        var textEl = modal.querySelector('.cj-cart-modal-text');
+        textEl.textContent = existingQty + ' quantity of "' + productName + '" is already in your cart. Do you want to add 1 more or cancel?';
+
+        modal.querySelector('.cj-dup-add-btn').addEventListener('click', function () {
+            modal.remove();
+            commitAddToCart(productId, productName, existingQty + 1);
+        });
+        modal.querySelector('.cj-dup-cancel-btn').addEventListener('click', function () {
+            modal.remove();
+        });
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) modal.remove();
+        });
+        document.body.appendChild(modal);
     }
 
     function addToCart(productId, productName) {
         var cart = getCart();
+        var pidNum = Number(productId);
+        var existingQty = cart.filter(function (id) { return Number(id) === pidNum; }).length;
 
-        if (!cart.includes(productId) && !cart.includes(String(productId))) {
-            cart.push(productId);
-            localStorage.setItem('cart', JSON.stringify(cart));
-            try { localStorage.setItem('cart_saved_at', String(Date.now())); } catch (e) {}
-            showToast('"' + productName + '" added to cart!');
-            updateCartCount();
-            pulseCartTab();
-            pingAbandonedCart();
+        if (existingQty === 0) {
+            commitAddToCart(pidNum, productName, 1);
         } else {
-            showToast('"' + productName + '" is already in your cart!');
+            showDuplicateCartModal(pidNum, productName, existingQty);
         }
     }
 

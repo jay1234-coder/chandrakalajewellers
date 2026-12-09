@@ -132,10 +132,15 @@ $seo = cj_merge_seo([
                             <p style="margin:0;font-weight:700;font-size:15px;">Order #<?= htmlspecialchars((string) $o['order_no']) ?></p>
                             <p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;"><?= htmlspecialchars(cj_format_ist($o['created_at'] ?? '')) ?></p>
                         </div>
-                        <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(212,175,55,0.15);color:var(--primary-gold-dark);text-transform:uppercase;">
+                        <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:<?= ($o['status'] ?? '') === 'confirmed' ? 'rgba(16,185,129,0.14)' : 'rgba(212,175,55,0.15)' ?>;color:<?= ($o['status'] ?? '') === 'confirmed' ? '#047857' : 'var(--primary-gold-dark)' ?>;text-transform:uppercase;">
                             <?= htmlspecialchars((string) $o['status']) ?>
                         </span>
                     </div>
+                    <?php if (($o['status'] ?? '') === 'confirmed'): ?>
+                        <div style="margin:10px 0 0;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.28);font-size:12.5px;color:#065f46;font-weight:600;">
+                            Confirmed by Showroom &mdash; We will contact you on call/WhatsApp for shipping or pickup details.
+                        </div>
+                    <?php endif; ?>
                     <ul style="margin:10px 0;padding-left:20px;font-size:13px;color:var(--text-secondary);">
                         <?php foreach ($pack['items'] as $line): ?>
                             <li><?= htmlspecialchars((string) $line['product_name']) ?> · ₹<?= number_format((float) $line['unit_price'], 0) ?></li>
