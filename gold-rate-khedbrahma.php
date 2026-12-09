@@ -122,10 +122,11 @@ $seo = cj_merge_seo([
 
         <p>Looking for <strong>today’s gold rate in Gujarat</strong>, <strong>Khedbrahma</strong>, <strong>Sabarkantha</strong>, <strong>Idar</strong>, <strong>Himmatnagar</strong>, <strong>Vadali</strong>, or <strong>Ambaji</strong>? <strong>ChandraKala Jewellers</strong> updates board rates directly from our Civil Road showroom so every piece in our online shop reflects live weight-based pricing. Also calculate bullion rates on our <a href="mcx">MCX Gold Rate Calculator</a> or read our <a href="top-jewellers-in-gujarat">Top Jeweller in Gujarat Guide</a> &amp; <a href="jewellers-in-sabarkantha">Sabarkantha District Hub</a>.</p>
         <p>Browse our <a href="gallery?metal_type=gold">916 gold jewellery in stock</a>, explore <a href="gallery?metal_type=silver">all silver &amp; 925 sterling silver designs</a>, request a custom piece from our <a href="Catalogue">138+ design catalogue</a>, or visit us at <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255.</p>
-        <p style="margin-top:1.25rem;">
+        <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <a class="btn" href="gallery?metal_type=gold">Shop 916 Gold Jewellery</a>
-            <a class="btn btn-secondary" href="gallery?metal_type=silver" style="margin-left:8px;">Shop Silver &amp; 925</a>
-            <a class="btn btn-secondary" href="index1" style="margin-left:8px;">Home</a>
+            <a class="btn btn-secondary" href="gallery?metal_type=silver">Shop Silver &amp; 925</a>
+            <a class="btn" href="https://wa.me/<?= htmlspecialchars(preg_replace('/\D+/', '', $b['phone']), ENT_QUOTES, 'UTF-8') ?>?text=<?= rawurlencode("Namaste ChandraKala Jewellers! I saw today's gold rate ({$todayDateLabel}) on your website and would like to enquire about 916 gold / silver jewellery.") ?>" target="_blank" rel="noopener" data-track-cta="whatsapp" style="background:#16a34a;color:#fff !important;border-color:#16a34a;">WhatsApp Enquiry</a>
+            <a class="btn btn-secondary" href="tel:<?= htmlspecialchars($b['phone'], ENT_QUOTES, 'UTF-8') ?>" data-track-cta="call">Call Showroom</a>
         </p>
         <p style="margin-top:1.5rem;font-size:0.92rem;color:var(--text-secondary,#666);">*Live metal rates fluctuate with bullion markets. Call or WhatsApp <a href="tel:<?= htmlspecialchars($b['phone']) ?>"><?= htmlspecialchars($b['phone_display']) ?></a> for instant booking confirmation.</p>
 

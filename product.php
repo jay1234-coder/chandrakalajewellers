@@ -429,6 +429,23 @@ $seo = cj_merge_seo([
                     <a href="buynow?id=<?= (int)$product['id'] ?>" class="btn">Buy Now!</a>
                 <?php endif; ?>
             </div>
+            <?php
+                $waDigits = function_exists('cj_shop_whatsapp_digits') ? cj_shop_whatsapp_digits() : '919427080359';
+                $phoneHref = '+' . $waDigits;
+                $phoneDisplay = function_exists('cj_shop_phone_display') ? cj_shop_phone_display() : '+91 9427080359';
+                $waPriceText = $final_price > 0 ? ('₹' . number_format($final_price, 0)) : 'Live Rate';
+                $waMsg = rawurlencode("Namaste ChandraKala Jewellers! I am interested in:\n*Item:* {$product['name']}\n*Metal:* {$metal_display} ({$product['weight']}g)\n*Price:* {$waPriceText}\n*Link:* {$productUrl}\nPlease share video inspection / booking details.");
+            ?>
+            <div class="product-concierge-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                <a href="https://wa.me/<?= htmlspecialchars($waDigits, ENT_QUOTES, 'UTF-8') ?>?text=<?= $waMsg ?>" target="_blank" rel="noopener" data-track-cta="whatsapp" class="btn" style="background:#16a34a;color:#fff !important;border-color:#16a34a;border-radius:6px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    Enquire / Video Call on WhatsApp
+                </a>
+                <a href="tel:<?= htmlspecialchars($phoneHref, ENT_QUOTES, 'UTF-8') ?>" data-track-cta="call" class="btn btn-secondary" style="border-radius:6px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call <?= htmlspecialchars($phoneDisplay, ENT_QUOTES, 'UTF-8') ?>
+                </a>
+            </div>
             <p style="font-size:12px;color:var(--text-secondary,#666);margin:14px 0 0;line-height:1.55;">
                 <strong>Shipping &amp; Exchange:</strong> Shipping details &amp; charges are confirmed on call after booking. No return policy; exchange within 7 days (online) or 15 days in-store.
             </p>
