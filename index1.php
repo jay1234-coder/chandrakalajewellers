@@ -40,7 +40,7 @@ if (!function_exists('get_metal_name')) {
 $activePage = 'home';
 require_once 'includes/seo.php';
 $seo = cj_merge_seo([
-    'title' => 'ChandraKala Jewellers | Top Jeweller in Gujarat — 916 BIS Gold, Silver & Live Rates',
+    'title' => 'ChandraKala Jewellers | Top Jeweller in Gujarat & 916 Gold',
     'description' => 'ChandraKala Jewellers is a premier jeweller in Gujarat offering 100% BIS 916 hallmarked gold, pure silver & 925 sterling silver with live daily IST rates, custom bridal sets & doorstep insured delivery across Gujarat. WhatsApp +91 9427080359.',
     'canonical' => cj_abs_url('index1'),
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),

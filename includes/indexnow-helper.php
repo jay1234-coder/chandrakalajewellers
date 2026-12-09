@@ -50,6 +50,10 @@ if (!function_exists('cj_build_sitemap_xml')) {
             ['loc' => cj_abs_url('blog-post?slug=choosing-the-right-gold'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.72'],
             ['loc' => cj_abs_url('blog-post?slug=jewellery-for-every-occasion'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.72'],
             ['loc' => cj_abs_url('blog-post?slug=jewellers-in-khedbrahma-guide'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.78'],
+            ['loc' => cj_abs_url('blog-post?slug=magmala-gold-design-guide'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.80'],
+            ['loc' => cj_abs_url('blog-post?slug=gold-butti-baliya-purity-guide'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.80'],
+            ['loc' => cj_abs_url('blog-post?slug=gujarati-bridal-hathpan-dokiya-guide'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.80'],
+            ['loc' => cj_abs_url('blog-post?slug=24k-vs-22k-916-huid-verification-guide'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.80'],
             ['loc' => cj_abs_url('llms.txt'), 'lastmod' => $rateLastMod, 'changefreq' => 'daily', 'priority' => '0.85'],
             ['loc' => cj_abs_url('llms-full.txt'), 'lastmod' => $rateLastMod, 'changefreq' => 'daily', 'priority' => '0.85'],
         ];

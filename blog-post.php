@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/security.php';
 $activePage = 'blog';
 
 $posts = [
@@ -48,6 +49,54 @@ $posts = [
             ['See real stock', 'Browse our online gallery for gold, silver, and 925 pieces, then confirm on WhatsApp or in store.'],
             ['Custom designs', 'Use our design catalogue when you want something crafted for weddings or personal gifts.'],
             ['Same brand, many spellings', 'ChandraKala and Chandrakala Jewellers are the same family store — search either name on Maps to find us.'],
+        ],
+    ],
+    'magmala-gold-design-guide' => [
+        'tag' => 'Gujarati Gold',
+        'title' => 'Gold Magmala Design & Buying Guide',
+        'lead' => 'Gold Magmala necklaces are among the most searched traditional Gujarati ornaments. Here is how to choose the right 22K gold Magmala design, weight, and 916 HUID purity.',
+        'body' => [
+            ['Traditional Bead & Gold Craft', 'A Gujarati gold Magmala combines hand-crafted 22K gold beads, filigree motifs, and auspicious black beads for daily and festive wear.'],
+            ['Weight & Comfort', 'Lightweight Magmala chains offer everyday comfort, while heavier multi-strand bridal Magmala designs pair effortlessly with silk sarees.'],
+            ['Live 22K Pricing', 'Always calculate metal cost using the live 22K (916) rate (24K pure rate × 0.9166) multiplied by the verified net gold weight.'],
+            ['BIS 916 HUID Stamp', 'Verify the 6-digit alphanumeric HUID code on the clasp or pendant using the official BIS Care app before finalizing your purchase.'],
+            ['Live Video Inspection', 'Message ChandraKala Jewellers on WhatsApp (+91 9427080359) to inspect current Magmala designs on a live video call with digital scale weighing.'],
+        ],
+    ],
+    'gold-butti-baliya-purity-guide' => [
+        'tag' => 'Earrings Guide',
+        'title' => '22K Gold Butti & Baliya Price Guide',
+        'lead' => 'Looking up Gold Butti price or Gold Baliya designs in Gujarat? Learn what determines earring pricing, screw-back durability, and 916 purity.',
+        'body' => [
+            ['Gold Butti Styles', 'From classic everyday floral Gold Butti studs to Kundan and antique temple Jhumkis, 22K gold offers rich colour and lasting strength.'],
+            ['Traditional Baliya', 'Gold Baliya hoop earrings remain a staple across Sabarkantha and North Gujarat for both daily wear and auspicious gifting.'],
+            ['How Price Is Calculated', 'Transparent pricing equals (Net Gold Weight × Today’s 22K Rate) + itemized craftsmanship making charges + applicable GST.'],
+            ['Secure Locking', 'Check the screw-post (pech) or hinged Baliya clasp carefully for everyday security, especially on heirloom pairs.'],
+            ['Browse Ready Stock', 'View ready-to-ship Gold Butti and Baliya designs in our online shop or request custom weights from our catalogue.'],
+        ],
+    ],
+    'gujarati-bridal-hathpan-dokiya-guide' => [
+        'tag' => 'Bridal Heritage',
+        'title' => 'Bridal Hathpan, Dokiya & Patala Guide',
+        'lead' => 'Planning a Gujarati Panetar or Gharchola bridal trousseau? Discover how 22K Gold Dokiya, Hathpan, Patala, and Pichodi complete the heritage look.',
+        'body' => [
+            ['Dokiya & Tanmaniya', 'The signature Gujarati Dokiya (Dokiyu) and Jadtar Mangalsutra anchor the bridal neckline with intricate meenakari and fine goldwork.'],
+            ['Hathpan (Hathphool)', 'A traditional 22K gold Hathpan links delicate finger rings to a wrist bracelet via fine gold chains—crafted to exact wrist measurements.'],
+            ['Patala & Pichodi Bangles', 'Pair red-and-white bridal Choodla with solid 22K gold Patala and Pichodi bangles crafted by hereditary Gujarati goldsmiths.'],
+            ['Rani Haar & Damini', 'Complete the ensemble with a layered Rani Haar necklace and Damini (Maang Tikka) matched in colour and antique finish.'],
+            ['Custom Bridal Orders', 'Book a private WhatsApp video consultation or visit our Civil Road showroom in Khedbrahma to plan custom bridal weights.'],
+        ],
+    ],
+    '24k-vs-22k-916-huid-verification-guide' => [
+        'tag' => 'Purity & Rates',
+        'title' => '24K vs 22K (916) Gold & HUID Guide',
+        'lead' => 'Confused between 24K pure bullion rates and 22K (916) jewellery rates? Here is the exact math and how to verify BIS HUID purity in 30 seconds.',
+        'body' => [
+            ['24K Pure Gold (999)', '24K gold is 99.9% pure bullion used for coins, bars, and daily market rate benchmarks—too soft for intricate studded ornaments.'],
+            ['22K Jewellery Rate Formula', '22K (916) gold contains 91.66% pure gold alloyed for strength. Its metal rate is calculated directly as Today’s 24K Rate × 0.9166.'],
+            ['What 6-Digit HUID Means', 'Every BIS-certified 916 gold piece carries a unique 6-character alphanumeric HUID laser-stamped alongside the BIS triangle and 916 mark.'],
+            ['Verify on BIS Care App', 'Open the Government of India BIS Care app, tap Verify HUID, enter the 6-digit code, and confirm jeweller name, purity, and assay date.'],
+            ['Check Live Gujarat Rates', 'Track updated daily IST rates for 24K, 22K (916), 999 Silver, and 925 Sterling Silver anytime on our Gold Rate page.'],
         ],
     ],
 ];

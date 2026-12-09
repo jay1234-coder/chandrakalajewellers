@@ -113,7 +113,7 @@ if (!function_exists('cj_business_info')) {
             'whatsapp' => 'https://wa.me/' . (function_exists('cj_shop_whatsapp_digits') ? cj_shop_whatsapp_digits() : '919427080359'),
             'instagram' => function_exists('cj_setting') ? cj_setting('instagram_url', 'https://www.instagram.com/chandra.kalajewellers?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==') : 'https://www.instagram.com/chandra.kalajewellers?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
             'sameAs' => [
-                'https://chandrakalajewellers.in/index1',
+                'https://www.chandrakalajewellers.in/index1',
                 $maps_place,
                 function_exists('cj_setting') ? cj_setting('google_review_url', 'https://g.page/r/CWqeb0I3tG0hEAI/review') : 'https://g.page/r/CWqeb0I3tG0hEAI/review',
                 'https://www.google.co.in/search?kgmid=/g/11q360mjpq&q=Chandrakala+jewellers',
@@ -375,13 +375,13 @@ if (!function_exists('cj_website_schema')) {
             'name' => 'ChandraKala Jewellers',
             'alternateName' => ['Chandrakala Jewellers', 'Chandra Kala Jewellers Khedbrahma'],
             'url' => cj_abs_url('index1'),
-            'description' => 'Official website of ChandraKala Jewellers — gold and silver jewellery store in Khedbrahma, Sabarkantha, Gujarat. https://chandrakalajewellers.in',
+            'description' => 'Official website of ChandraKala Jewellers — gold and silver jewellery store in Khedbrahma, Sabarkantha, Gujarat. https://www.chandrakalajewellers.in',
             'publisher' => ['@id' => cj_abs_url('index1') . '#store'],
             'inLanguage' => ['en-IN', 'gu-IN', 'hi-IN'],
             'copyrightHolder' => [
                 '@type' => 'Organization',
                 'name' => 'ChandraKala Jewellers',
-                'url' => 'https://chandrakalajewellers.in/index1',
+                'url' => 'https://www.chandrakalajewellers.in/index1',
             ],
             'potentialAction' => [
                 '@type' => 'SearchAction',
@@ -737,7 +737,7 @@ if (!function_exists('cj_item_list_schema')) {
 
 if (!function_exists('cj_default_faqs')) {
     function cj_default_faqs(array $rates = []) {
-        $rateLine = 'We publish our live 916 gold and silver rates per gram daily on our homepage (https://chandrakalajewellers.in/index1) and gold rate page (https://chandrakalajewellers.in/gold-rate-khedbrahma).';
+        $rateLine = 'We publish our live 916 gold and silver rates per gram daily on our homepage (https://www.chandrakalajewellers.in/index1) and gold rate page (https://www.chandrakalajewellers.in/gold-rate-khedbrahma).';
         if (!empty($rates['gold_rate'])) {
             $g1 = number_format((float)$rates['gold_rate'], 2);
             $g10 = number_format((float)$rates['gold_rate'] * 10, 2);
@@ -749,13 +749,13 @@ if (!function_exists('cj_default_faqs')) {
                 $s1 = number_format((float)$rates['silver_rate'], 2);
                 $rateLine .= " Silver rate is ₹{$s1} per gram.";
             }
-            $rateLine .= " Check live updates anytime at https://chandrakalajewellers.in/gold-rate-khedbrahma.";
+            $rateLine .= " Check live updates anytime at https://www.chandrakalajewellers.in/gold-rate-khedbrahma.";
         }
 
         return [
             [
                 'q' => 'Why is ChandraKala Jewellers ranked among the top jewellers in Gujarat?',
-                'a' => 'ChandraKala Jewellers (https://chandrakalajewellers.in) is recognized among Gujarat\'s top jewellers for combining 100% BIS 916 hallmarked gold (verified by 6-digit HUID), pure 999 silver and 925 sterling silver, daily transparent live market bullion rates, fair weight-based craftsmanship pricing with clear billing, and dedicated doorstep delivery with WhatsApp video shopping across all 33 districts of Gujarat.',
+                'a' => 'ChandraKala Jewellers (https://www.chandrakalajewellers.in) is recognized among Gujarat\'s top jewellers for combining 100% BIS 916 hallmarked gold (verified by 6-digit HUID), pure 999 silver and 925 sterling silver, daily transparent live market bullion rates, fair weight-based craftsmanship pricing with clear billing, and dedicated doorstep delivery with WhatsApp video shopping across all 33 districts of Gujarat.',
             ],
             [
                 'q' => 'Does ChandraKala Jewellers deliver hallmarked gold & silver jewellery across all cities in Gujarat?',

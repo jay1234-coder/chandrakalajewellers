@@ -63,7 +63,7 @@ $sabarkanthaFaqs = [
 $pageCanonical = cj_abs_url('jewellers-in-sabarkantha');
 
 $seo = cj_merge_seo([
-    'title' => 'Jewellers in Sabarkantha — ChandraKala Jewellers | Himatnagar, Idar & Khedbrahma',
+    'title' => 'Jewellers in Sabarkantha — ChandraKala Jewellers (916)',
     'description' => 'ChandraKala Jewellers is a leading jeweller in Sabarkantha district (serving Himatnagar, Idar, Khedbrahma & Vadali). 100% BIS 916 HUID hallmark gold, pure silver & live IST rates.',
     'keywords' => 'jewellers in sabarkantha, best jeweller in sabarkantha, top jewellers in sabarkantha, gold shop in sabarkantha, bridal gold jewellery sabarkantha, 916 hallmarked gold sabarkantha, jewellers in himatnagar, jewellers in idar, jewellers in vadali, jewellers in khedbrahma, gold rate in sabarkantha, today gold rate himatnagar, 916 hallmark gold sabarkantha, chandrakala jewellers',
     'canonical' => $pageCanonical,
@@ -547,6 +547,18 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
         <p style="margin-top:1.25rem;font-size:0.92rem;color:var(--text-secondary,#4b5563);line-height:1.6;">
             Looking beyond Sabarkantha? ChandraKala Jewellers is celebrated as a leading <a href="top-jewellers-in-gujarat" style="color:#d4af37;font-weight:700;">top jeweller in Gujarat</a>, serving customers across Ahmedabad, Surat, Vadodara, Rajkot, and all 33 districts. You can also explore our dedicated <a href="jewellers-in-khedbrahma" style="color:#d4af37;font-weight:700;">Khedbrahma Jewellery Showroom Guide</a>.
         </p>
+
+        <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border-color,#e5e7eb);">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text-primary,#111827);margin-bottom:0.6rem;">
+                How Patrons Travel to Our Sabarkantha Showroom (SH-9 &amp; Local Corridors)
+            </h3>
+            <ul style="padding-left:1.2rem;color:var(--text-secondary,#4b5563);line-height:1.7;font-size:0.92rem;margin:0;">
+                <li><strong>Idar &amp; Vadali (15–30 mins via SH-9):</strong> Direct highway access straight to Civil Road, Opposite Bhoomi Complex in Khedbrahma—ideal for bridal <em>Patala</em>, <em>Magmala</em>, and <em>Dokiya</em> weight fittings.</li>
+                <li><strong>Himatnagar, Prantij &amp; Talod (45–70 mins):</strong> Families from Himatnagar (District HQ) visit for custom family wedding trousseaus, <em>Hathpan</em>, and pure 999 silver gifting articles, or preview pieces first via WhatsApp video call.</li>
+                <li><strong>Poshina, Vijaynagar &amp; Shamlaji–Ambaji Belt:</strong> Convenient stopover for traditional North Sabarkantha <em>Silver Kandora</em>, <em>Payal</em>, heavy Gents <em>Kadas</em>, and 916 HUID everyday gold chains.</li>
+                <li><strong>Showroom Landmark &amp; Hours:</strong> Opposite Bhoomi Complex, Civil Road, Khedbrahma-383255 (Monday–Saturday, 10:00 AM – 8:00 PM IST). Call <strong>+91 9427080359</strong> before travelling to reserve specific designs.</li>
+            </ul>
+        </div>
     </section>
 
     <!-- Direct Artisan Workshop Transparency -->

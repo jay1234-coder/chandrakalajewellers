@@ -34,7 +34,7 @@ $rateSummaryDesc = $gold24k_1g > 0
     : "Today's live 24K & 22K 916 gold & silver rates in Khedbrahma & Gujarat at ChandraKala Jewellers. Transparent pricing on Civil Road, Sabarkantha. Call +91 9427080359.";
 
 $seo = cj_merge_seo([
-    'title' => "Today's Gold & Silver Rate in Khedbrahma & Gujarat ({$todayDateLabel}) | ChandraKala Jewellers",
+    'title' => "Today's Gold Rate Gujarat & Khedbrahma ({$todayDateLabel})",
     'description' => $rateSummaryDesc,
     'keywords' => 'today gold rate in gujarat, 22k gold rate today gujarat, 916 gold rate today gujarat, 24k gold rate today gujarat, gold rate today Khedbrahma, gold rate Sabarkantha, silver rate today gujarat, sona no bhav gujarat, chandi no bhav Sabarkantha, 1 tola gold rate gujarat, ChandraKala Jewellers live rate',
     'canonical' => cj_abs_url('gold-rate-khedbrahma'),

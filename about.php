@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/security.php';
 $activePage = 'about';
 require_once 'includes/seo.php';
 $b = cj_business_info();
@@ -33,22 +34,33 @@ $seo = cj_merge_seo([
         <p>A trusted jeweller in Gujarat crafting pure 916 gold and silver with heritage and care.</p>
     </div>
 
-    <section class="reveal" style="max-width:720px;margin:0 auto 2rem;line-height:1.7;">
-        <p><strong>ChandraKala Jewellers</strong> (also known as <strong>Chandrakala Jewellers</strong>) is a premier family-owned <strong>jeweller in Gujarat</strong>, with our flagship showroom located on Civil Road, Khedbrahma, Sabarkantha. Customers from across Gujarat — including Ahmedabad, Surat, Vadodara, Rajkot, Idar, and Himmatnagar — trust us for 100% BIS 916 hallmarked gold, pure silver, and custom bridal ornaments with transparent pricing based on today’s live bullion rates.</p>
-        <p>We believe jewellery should feel personal — from everyday wear to wedding sets and custom designs from our catalogue. Order online and confirm on WhatsApp, or walk into our showroom opposite Bhoomi Complex.</p>
-        <h2 style="font-family:var(--font-serif, 'Playfair Display', serif);margin:1.5rem 0 0.75rem;font-size:1.35rem;">Why Customers Choose ChandraKala Jewellers</h2>
+    <section class="reveal" style="max-width:780px;margin:0 auto 2.5rem;line-height:1.75;">
+        <p><strong>ChandraKala Jewellers</strong> (also known as <strong>Chandrakala Jewellers</strong>) is a three-generation family-owned <strong>jeweller in Gujarat</strong>, with our flagship showroom located Opposite Bhoomi Complex on Civil Road, Khedbrahma, Sabarkantha (PIN 383255). Families across Sabarkantha, North Gujarat, and major cities including Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar trust us for 100% BIS 916 HUID hallmarked gold, pure 999 fine silver, 925 sterling silver, and handcrafted bridal ornaments priced transparently against daily IST bullion rates.</p>
+
+        <h2 style="font-family:var(--font-serif, 'Playfair Display', serif);margin:1.75rem 0 0.75rem;font-size:1.35rem;">Three Generations of Direct Goldsmith Craftsmanship</h2>
+        <p>Unlike impersonal retail chains with layered corporate overheads, ChandraKala Jewellers works directly with experienced Gujarati karigars (goldsmiths). Every bridal set, <em>Dokiya</em>, <em>Magmala</em>, <em>Tanmaniya</em>, <em>Patala</em>, <em>Pichodi</em>, <em>Hathpan</em>, and <em>Gold Butti</em> is crafted for durability, clean finishing, and cultural authenticity. Whether you select a ready-to-ship design from our online collection or request a custom weight from our 138+ design catalogue, our family team oversees every gram from workshop bench to final hallmarking.</p>
+
+        <h2 style="font-family:var(--font-serif, 'Playfair Display', serif);margin:1.75rem 0 0.75rem;font-size:1.35rem;">100% BIS 916 HUID Purity &amp; Transparent Billing</h2>
+        <p>Every gold ornament sold at ChandraKala Jewellers carries the official Bureau of Indian Standards (BIS) 916 hallmark along with a laser-engraved 6-digit alphanumeric <strong>HUID (Hallmark Unique Identification)</strong> code. Buyers can independently verify purity, assaying centre, and jeweller details anytime on the Government of India’s official <strong>BIS Care</strong> mobile app.</p>
+        <p>Our live showroom board rates distinguish clearly between <strong>24K Pure Gold (999 bullion)</strong> and <strong>22K (916) BIS Hallmark Jewellery</strong> (calculated as <code>24K &times; 0.9166</code>), alongside live 999 Silver and 925 Sterling Silver rates per gram. Every invoice itemizes net metal weight, daily rate, craftsmanship making charges, and applicable GST clearly with zero hidden deductions.</p>
+
+        <h2 style="font-family:var(--font-serif, 'Playfair Display', serif);margin:1.75rem 0 0.75rem;font-size:1.35rem;">Live WhatsApp Video Inspection &amp; Showroom Policies</h2>
+        <p>Outstation patrons across Gujarat can inspect any ornament live on a WhatsApp Video Call at <strong><?= htmlspecialchars($b['phone_display']) ?></strong>—including real-time digital scale weighing and close-up HUID inspection—before confirming an order. Shipping details and delivery schedules are confirmed directly on call after booking. In accordance with showroom policy, there is no cash return policy; we offer online exchange within 7 days and in-store exchange within 15 days.</p>
+
+        <h2 style="font-family:var(--font-serif, 'Playfair Display', serif);margin:1.75rem 0 0.75rem;font-size:1.35rem;">Why Families Across Gujarat Choose Us</h2>
         <ul style="padding-left:1.2rem;margin:0 0 1.5rem;">
-            <li>100% BIS 916 Hallmark with 6-digit HUID code verifiable on Govt BIS Care app</li>
-            <li>Transparent daily gold &amp; silver rates updated regularly in Indian Standard Time</li>
-            <li>Direct artisan craftsmanship with zero arbitrary retail markups</li>
-            <li>Custom bridal designs &amp; references via our extensive catalogue</li>
-            <li>Statewide insured doorstep delivery across all 33 districts of Gujarat</li>
-            <li>WhatsApp video concierge &amp; ordering at <?= htmlspecialchars($b['phone_display']) ?></li>
-            <li>Showroom HQ: <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255, Gujarat</li>
+            <li>100% BIS 916 Hallmark with 6-digit HUID code verifiable on the official BIS Care app</li>
+            <li>Live daily 24K pure &amp; 22K (916) gold and silver rates updated in Indian Standard Time (IST)</li>
+            <li>Direct karigar workshop craftsmanship for Gujarati bridal &amp; daily-wear jewellery</li>
+            <li>138+ custom catalogue references crafted to your preferred weight and purity</li>
+            <li>Live WhatsApp video showroom tour &amp; digital scale verification at <?= htmlspecialchars($b['phone_display']) ?></li>
+            <li>Showroom HQ: <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255, Sabarkantha, Gujarat</li>
+            <li>Open Monday–Saturday, 10:00 AM – 8:00 PM IST</li>
         </ul>
-        <p>
-            <a class="btn" href="gallery">Shop jewellery</a>
-            <a class="btn btn-secondary" href="top-jewellers-in-gujarat" style="margin-left:8px;">Top Jeweller in Gujarat Guide &rarr;</a>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn" href="gallery">Shop Jewellery</a>
+            <a class="btn btn-secondary" href="top-jewellers-in-gujarat">Top Jeweller in Gujarat Guide &rarr;</a>
+            <a class="btn btn-secondary" href="gold-rate-khedbrahma">Live Gold Rates &rarr;</a>
         </p>
     </section>
 </main>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/security.php';
 $activePage = 'blog';
 
 $posts = [
@@ -30,12 +31,40 @@ $posts = [
         'excerpt' => 'How to choose a trusted jewellery shop in Khedbrahma and Sabarkantha — rates, hallmark, and why locals visit ChandraKala Jewellers.',
         'fallback' => 'Khedbrahma',
     ],
+    [
+        'slug' => 'magmala-gold-design-guide',
+        'tag' => 'Gujarati Gold',
+        'title' => 'Gold Magmala Design & Buying Guide',
+        'excerpt' => 'Explore traditional 22K gold Magmala necklace patterns, weight ranges, and 916 HUID purity checks for Gujarati weddings and festive wear.',
+        'fallback' => 'Magmala',
+    ],
+    [
+        'slug' => 'gold-butti-baliya-purity-guide',
+        'tag' => 'Earrings Guide',
+        'title' => '22K Gold Butti & Baliya Price Guide',
+        'excerpt' => 'How live 22K gold rates, net weight, and karigar craftsmanship shape Gold Butti and Baliya prices in Gujarat.',
+        'fallback' => 'Gold Butti',
+    ],
+    [
+        'slug' => 'gujarati-bridal-hathpan-dokiya-guide',
+        'tag' => 'Bridal Heritage',
+        'title' => 'Bridal Hathpan, Dokiya & Patala Guide',
+        'excerpt' => 'Essential 916 hallmarked Gujarati bridal ornaments—Dokiya, Hathpan, Patala, Pichodi, and Rani Haar—crafted for Panetar & Gharchola.',
+        'fallback' => 'Bridal Gold',
+    ],
+    [
+        'slug' => '24k-vs-22k-916-huid-verification-guide',
+        'tag' => 'Purity & Rates',
+        'title' => '24K vs 22K (916) Gold & HUID Guide',
+        'excerpt' => 'Understand why 22K jewellery rate equals 24K × 0.9166 and how to verify any 6-digit HUID code on the official BIS Care app.',
+        'fallback' => '916 HUID',
+    ],
 ];
 require_once 'includes/seo.php';
 $seo = cj_merge_seo([
     'title' => 'Jewellery Blog | ChandraKala Jewellers',
     'description' => 'Read jewellery care tips, 916 hallmark gold buying guides & local shopping advice from ChandraKala Jewellers on Civil Road, Khedbrahma, Sabarkantha, Gujarat.',
-    'keywords' => 'jewellery care tips, gold buying guide Khedbrahma, jewellers in Khedbrahma blog, silver care tips Gujarat, ChandraKala Jewellers',
+    'keywords' => 'jewellery care tips, gold buying guide Khedbrahma, gold magmala design, gold butti price, hathpan gold, baliya gold, 916 huid verification, ChandraKala Jewellers blog',
     'canonical' => cj_abs_url('blog'),
     'schema' => [
         cj_breadcrumb_schema([

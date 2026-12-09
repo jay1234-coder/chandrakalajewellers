@@ -75,7 +75,7 @@ $gujaratFaqs = [
 $pageCanonical = cj_abs_url('top-jewellers-in-gujarat');
 
 $seo = cj_merge_seo([
-    'title' => 'Top Jeweller in Gujarat — ChandraKala Jewellers | Best 916 BIS Gold, Bridal Jewellery & Live Rates',
+    'title' => 'Top Jeweller in Gujarat — ChandraKala Jewellers (916 BIS)',
     'description' => 'ChandraKala Jewellers is a trusted top jeweller in Gujarat for 100% BIS 916 HUID hallmarked gold, traditional Gujarati bridal jewellery, live daily 22K/24K gold rates & insured delivery across Gujarat.',
     'keywords' => 'top jeweller in gujarat, jeweller in gujarat, top jewellers in gujarat, jewellers in gujarat, best jeweller in gujarat, best jewellers in gujarat, best gold jewellery showroom in gujarat, famous jewellers in gujarat, trusted jeweller in gujarat, 916 hallmarked gold jewellery gujarat, traditional gujarati bridal jewellery, gold dokiya design with price, gold magmala, hathpan gold, baliya gold, gold butti price, today gold rate in gujarat, 22k gold rate today gujarat, ahmedabad surat vadodara rajkot jeweller, chandrakala jewellers',
     'canonical' => $pageCanonical,

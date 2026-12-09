@@ -5,9 +5,9 @@
  */
 
 return [
-    // Canonical site host (no www, no staging)
-    'site_host' => 'chandrakalajewellers.in',
-    'site_url' => 'https://chandrakalajewellers.in',
+    // Canonical site host (primary www domain)
+    'site_host' => 'www.chandrakalajewellers.in',
+    'site_url' => 'https://www.chandrakalajewellers.in',
 
     // Google Site Verification code (from Google Search Console)
     'google_site_verification' => 'yDEeHSv9wZlveqPrUs_-gh0AeDIjgCZcVvw3wU2rw8A',

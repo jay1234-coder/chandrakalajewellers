@@ -766,9 +766,9 @@ if (!function_exists('cj_reel_seo_title')) {
         $rid = (int)($reel['id'] ?? 0);
         $note = trim((string)($reel['admin_note'] ?? ''));
         if ($note !== '') {
-            return mb_substr($note, 0, 70) . ' — 916 Gold & Silver Reel | ChandraKala Jewellers Khedbrahma';
+            return mb_substr($note, 0, 32) . ' | ChandraKala Jewellers';
         }
-        return "Handcrafted 916 Gold & Silver Jewellery Reel #{$rid} — ChandraKala Jewellers Khedbrahma";
+        return "916 Gold Jewellery Reel #{$rid} | ChandraKala Jewellers";
     }
 }
 
