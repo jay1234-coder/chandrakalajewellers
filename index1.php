@@ -41,7 +41,7 @@ $activePage = 'home';
 require_once 'includes/seo.php';
 $seo = cj_merge_seo([
     'title' => 'ChandraKala Jewellers | Top Jeweller in Gujarat & 916 Gold',
-    'description' => 'ChandraKala Jewellers is a premier jeweller in Gujarat offering 100% BIS 916 hallmarked gold, pure silver & 925 sterling silver with live daily IST rates, custom bridal sets & doorstep insured delivery across Gujarat. WhatsApp +91 9427080359.',
+    'description' => 'ChandraKala Jewellers is a 3-generation family-owned jeweller in Gujarat offering BIS 916 HUID hallmarked gold jewellery (as per BIS norms), pure silver & 925 sterling silver with live daily IST rates & WhatsApp video consultation. Call +91 9427080359.',
     'canonical' => cj_abs_url('index1'),
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),
     'schema' => [
@@ -190,7 +190,7 @@ $seo = cj_merge_seo([
     ?>
     </div>
     <div class="back-btn-container">
-        <a href="gallery" class="btn btn-secondary">View Full Collection (60+ Designs) &rarr;</a>
+        <a href="gallery" class="btn btn-secondary">View Full Collection &rarr;</a>
     </div>
 </section>
 
@@ -452,18 +452,18 @@ html[data-theme="dark"] .gujarat-delivery-actions .btn-whatsapp-tour {
             Statewide Gujarat Service
         </span>
         <h2 class="gujarat-delivery-title">
-            Top Jeweller in Gujarat — Statewide Doorstep Delivery
+            Top Jeweller in Gujarat — Serving Patrons Statewide
         </h2>
         <p class="gujarat-delivery-sub">
-            Recognized as a leading jeweller in Gujarat serving Ahmedabad, Surat, Vadodara, Rajkot, and Sabarkantha — experience 100% BIS 916 HUID hallmarked gold, pure silver ornaments, and live bullion rate calculations delivered securely to your doorstep across Gujarat.
+            Serving families across Ahmedabad, Surat, Vadodara, Rajkot, and Sabarkantha — explore BIS 916 HUID hallmarked gold jewellery (as per BIS norms), pure silver ornaments, and live daily bullion rates with shipping details confirmed on call after booking.
         </p>
         <div class="gujarat-delivery-grid">
             <div class="gujarat-feature-card">
                 <div class="gujarat-feature-icon">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
-                <strong class="gujarat-feature-title">100% Insured Delivery</strong>
-                <span class="gujarat-feature-desc">Tamper-proof insured transit across all 33 districts of Gujarat.</span>
+                <strong class="gujarat-feature-title">Transparent Shipping</strong>
+                <span class="gujarat-feature-desc">Delivery options, schedule &amp; charges confirmed on call after booking.</span>
             </div>
             <div class="gujarat-feature-card">
                 <div class="gujarat-feature-icon">

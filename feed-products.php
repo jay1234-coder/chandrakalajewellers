@@ -38,7 +38,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 <channel>
     <title>ChandraKala Jewellers — Gujarat Official Product Feed</title>
     <link>https://www.chandrakalajewellers.in/</link>
-    <description>100% BIS 916 Hallmarked Gold, Pure Silver, and 925 Sterling Silver Jewellery with live daily IST rates. Doorstep insured delivery across Gujarat, India.</description>
+    <description>BIS 916 HUID Hallmarked Gold Jewellery (as per BIS norms), Pure Silver, and 925 Sterling Silver Jewellery with live daily IST rates from ChandraKala Jewellers, Gujarat.</description>
     <?php
     if ($items && $items->num_rows > 0) {
         while ($row = $items->fetch_assoc()) {
@@ -57,7 +57,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
             $availability = empty($row['is_sold_out']) ? 'in_stock' : 'out_of_stock';
 
             $desc = htmlspecialchars(
-                $row['name'] . ' — ' . $metal . ' (' . $weight . 'g). 100% BIS Hallmarked with 6-digit HUID purity certificate. Family crafted by ChandraKala Jewellers, Gujarat. Doorstep insured delivery available across Ahmedabad, Surat, Vadodara, Rajkot, and all Gujarat districts.',
+                $row['name'] . ' — ' . $metal . ' (' . $weight . 'g). BIS 916 HUID Hallmarked (as per BIS norms). Crafted for ChandraKala Jewellers, Khedbrahma, Gujarat. Shipping details confirmed on call after booking.',
                 ENT_XML1
             );
             ?>

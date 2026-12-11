@@ -121,7 +121,7 @@ $seo = cj_merge_seo([
         </table>
 
         <p>Looking for <strong>today’s gold rate in Gujarat</strong>, <strong>Khedbrahma</strong>, <strong>Sabarkantha</strong>, <strong>Idar</strong>, <strong>Himmatnagar</strong>, <strong>Vadali</strong>, or <strong>Ambaji</strong>? <strong>ChandraKala Jewellers</strong> updates board rates directly from our Civil Road showroom so every piece in our online shop reflects live weight-based pricing. Also calculate bullion rates on our <a href="mcx">MCX Gold Rate Calculator</a> or read our <a href="top-jewellers-in-gujarat">Top Jeweller in Gujarat Guide</a> &amp; <a href="jewellers-in-sabarkantha">Sabarkantha District Hub</a>.</p>
-        <p>Browse our <a href="gallery?metal_type=gold">916 gold jewellery in stock</a>, explore <a href="gallery?metal_type=silver">all silver &amp; 925 sterling silver designs</a>, request a custom piece from our <a href="Catalogue">138+ design catalogue</a>, or visit us at <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255.</p>
+        <p>Browse our <a href="gallery?metal_type=gold">916 gold jewellery in stock</a>, explore <a href="gallery?metal_type=silver">all silver &amp; 925 sterling silver designs</a>, request a custom piece from our <a href="Catalogue">custom design catalogue</a>, or visit us at <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255.</p>
         <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <a class="btn" href="gallery?metal_type=gold">Shop 916 Gold Jewellery</a>
             <a class="btn btn-secondary" href="gallery?metal_type=silver">Shop Silver &amp; 925</a>

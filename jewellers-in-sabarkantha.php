@@ -31,12 +31,12 @@ $todayDateLabel = cj_format_ist(time(), 'd M Y', false);
 // Sabarkantha District FAQs for rich result FAQPage schema
 $sabarkanthaFaqs = [
     [
-        'q' => 'Which is the top jeweller in Sabarkantha district for 100% BIS 916 hallmark gold?',
-        'a' => 'ChandraKala Jewellers is a premier jeweller in Sabarkantha district, located on Civil Road in Khedbrahma. Trusted across three generations, we provide 100% BIS 916 HUID hallmarked gold jewellery, pure 999 silver, and 925 sterling silver ornaments with real-time daily IST rates and direct artisan workshop pricing.',
+        'q' => 'Which is a trusted jeweller in Sabarkantha district for BIS 916 HUID hallmarked gold?',
+        'a' => 'ChandraKala Jewellers is a trusted jeweller in Sabarkantha district, located on Civil Road in Khedbrahma. Carrying a 3-generation family heritage (operating under the name ChandraKala Jewellers since 2014), we provide BIS 916 HUID hallmarked gold jewellery (as per BIS norms), pure 999 silver, and 925 sterling silver ornaments with real-time daily IST rates and direct artisan workshop pricing.',
     ],
     [
         'q' => 'Do you serve customers from Himatnagar, Idar, and Vadali in Sabarkantha?',
-        'a' => 'Yes. Customers travel regularly from Himatnagar (district headquarters), Idar, Vadali, Vijaynagar, Prantij, and Talod to our flagship showroom in Khedbrahma. We also offer WhatsApp video showroom shopping (+91 9427080359) with certified digital scale weighing and insured doorstep delivery across the entire Sabarkantha district.',
+        'a' => 'Yes. Customers travel regularly from Himatnagar (district headquarters), Idar, Vadali, Vijaynagar, Prantij, and Talod to our flagship showroom in Khedbrahma. We also offer WhatsApp video showroom shopping (+91 9427080359) with certified digital scale weighing; shipping availability, delivery method, and charges are confirmed directly on call after booking.',
     ],
     [
         'q' => 'How can I check today\'s live gold rate in Sabarkantha?',
@@ -44,7 +44,7 @@ $sabarkanthaFaqs = [
     ],
     [
         'q' => 'How can I verify BIS Hallmark and HUID before buying in Sabarkantha?',
-        'a' => 'Every gold piece at ChandraKala Jewellers has a laser-engraved 6-digit alphanumeric HUID code alongside the official BIS triangle hallmark. You can type this 6-digit code into the government\'s official BIS Care App on your phone to instantly verify purity (916 / 22K), assaying center, and registration details.',
+        'a' => 'BIS 916 HUID hallmarked gold pieces at ChandraKala Jewellers have a laser-engraved 6-digit alphanumeric HUID code alongside the official BIS triangle hallmark (as per BIS norms; lightweight <2g items are billed with exact declared purity). You can type this 6-digit code into the government\'s official BIS Care App on your phone to instantly verify purity (916 / 22K), assaying center, and registration details.',
     ],
     [
         'q' => 'What traditional Gujarati jewellery designs are available for Sabarkantha weddings and festivals?',
@@ -64,7 +64,7 @@ $pageCanonical = cj_abs_url('jewellers-in-sabarkantha');
 
 $seo = cj_merge_seo([
     'title' => 'Jewellers in Sabarkantha — ChandraKala Jewellers (916)',
-    'description' => 'ChandraKala Jewellers is a leading jeweller in Sabarkantha district (serving Himatnagar, Idar, Khedbrahma & Vadali). 100% BIS 916 HUID hallmark gold, pure silver & live IST rates.',
+    'description' => 'ChandraKala Jewellers is a trusted jeweller in Sabarkantha district (serving Himatnagar, Idar, Khedbrahma & Vadali; 3-generation heritage, ChandraKala Jewellers since 2014). BIS 916 HUID hallmarked gold, pure silver & live IST rates.',
     'keywords' => 'jewellers in sabarkantha, best jeweller in sabarkantha, top jewellers in sabarkantha, gold shop in sabarkantha, bridal gold jewellery sabarkantha, 916 hallmarked gold sabarkantha, jewellers in himatnagar, jewellers in idar, jewellers in vadali, jewellers in khedbrahma, gold rate in sabarkantha, today gold rate himatnagar, 916 hallmark gold sabarkantha, chandrakala jewellers',
     'canonical' => $pageCanonical,
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),
@@ -376,9 +376,9 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
 <main id="main-content" class="container page-enter" style="max-width:1100px;margin:0 auto;padding:0 1rem;">
     <!-- Hero Section -->
     <section class="sabarkantha-hero reveal">
-        <div class="sabarkantha-badge">Certified 100% BIS 916 HUID &bull; Sabarkantha District</div>
+        <div class="sabarkantha-badge">BIS 916 HUID (As Per BIS Norms) &bull; Sabarkantha District</div>
         <h1>Jewellers in Sabarkantha — ChandraKala Jewellers</h1>
-        <p>Looking for the best jewellers in Sabarkantha? Welcome to ChandraKala Jewellers, the trusted 3-generation jewellery destination serving families across <strong>Himatnagar, Idar, Khedbrahma, Vadali, and all talukas of Sabarkantha district</strong>. Discover certified 100% BIS 916 HUID hallmarked gold ornaments, pure 999 silver, Italian 925 sterling silver, and live daily IST bullion rates with direct artisan workshop honesty.</p>
+        <p>Looking for trusted jewellers in Sabarkantha? Welcome to ChandraKala Jewellers, carrying a 3-generation family heritage (operating under the name ChandraKala Jewellers since 2014) and serving families across <strong>Himatnagar, Idar, Khedbrahma, Vadali, and Sabarkantha district</strong>. Discover BIS 916 HUID hallmarked gold ornaments (as per BIS norms), pure 999 silver, Italian 925 sterling silver, and live daily IST bullion rates with direct artisan workshop honesty.</p>
     </section>
 
     <!-- 4 District Pillars -->
@@ -395,8 +395,8 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
                 <div class="district-icon-box">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                 </div>
-                <h3>100% BIS 916 HUID Certified</h3>
-                <p>Every gold piece is stamped with the government-approved 6-digit alphanumeric HUID code, instantly verifiable on the official BIS Care app for guaranteed 22K (91.6%) purity.</p>
+                <h3>BIS 916 HUID Certified</h3>
+                <p>BIS 916 HUID hallmarked gold jewellery (as per BIS norms), stamped with the 6-digit alphanumeric HUID code instantly verifiable on the official BIS Care app for 22K (91.6%) purity.</p>
             </div>
             <div class="district-card">
                 <div class="district-icon-box">
@@ -416,8 +416,8 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
                 <div class="district-icon-box">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                 </div>
-                <h3>WhatsApp Video Tour &amp; Delivery</h3>
-                <p>Inspect any jewellery on a live WhatsApp video call (+91 9427080359) with certified digital scale weighing, or enjoy insured doorstep delivery across Sabarkantha.</p>
+                <h3>WhatsApp Video Tour &amp; Call-Confirmed Shipping</h3>
+                <p>Inspect any jewellery on a live WhatsApp video call (+91 9427080359) with certified digital scale weighing; shipping availability, delivery method, and charges are confirmed on call after booking.</p>
             </div>
         </div>
     </section>
@@ -545,7 +545,7 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
             <span class="town-chip"><span class="city-dot"></span>Shamlaji</span>
         </div>
         <p style="margin-top:1.25rem;font-size:0.92rem;color:var(--text-secondary,#4b5563);line-height:1.6;">
-            Looking beyond Sabarkantha? ChandraKala Jewellers is celebrated as a leading <a href="top-jewellers-in-gujarat" style="color:#d4af37;font-weight:700;">top jeweller in Gujarat</a>, serving customers across Ahmedabad, Surat, Vadodara, Rajkot, and all 33 districts. You can also explore our dedicated <a href="jewellers-in-khedbrahma" style="color:#d4af37;font-weight:700;">Khedbrahma Jewellery Showroom Guide</a>.
+            Looking beyond Sabarkantha? ChandraKala Jewellers is recognized as a trusted <a href="top-jewellers-in-gujarat" style="color:#d4af37;font-weight:700;">top jeweller in Gujarat</a>, serving customers across Ahmedabad, Surat, Vadodara, Rajkot, and across Gujarat. You can also explore our dedicated <a href="jewellers-in-khedbrahma" style="color:#d4af37;font-weight:700;">Khedbrahma Jewellery Showroom Guide</a>.
         </p>
 
         <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border-color,#e5e7eb);">

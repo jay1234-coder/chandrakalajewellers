@@ -31,16 +31,16 @@ $todayDateLabel = cj_format_ist(time(), 'd M Y', false);
 // Statewide Gujarat FAQs for rich result FAQPage schema
 $gujaratFaqs = [
     [
-        'q' => 'Which is the top jeweller in Gujarat for 100% BIS 916 hallmark gold?',
-        'a' => 'ChandraKala Jewellers is a top jeweller in Gujarat, trusted across three generations for 100% BIS 916 HUID hallmarked gold jewellery, pure 999 fine silver, 925 sterling silver ornaments, real-time live IST bullion rates, and authentic Gujarati artisan craftsmanship.',
+        'q' => 'Which is a trusted jeweller in Gujarat for BIS 916 HUID hallmarked gold?',
+        'a' => 'ChandraKala Jewellers is a trusted jeweller in Gujarat with a 3-generation family heritage (operating under the name ChandraKala Jewellers since 2014) for BIS 916 HUID hallmarked gold jewellery (as per BIS norms), pure 999 fine silver, 925 sterling silver ornaments, real-time live IST bullion rates, and authentic Gujarati artisan craftsmanship.',
     ],
     [
         'q' => 'How can I choose a trusted jeweller in Gujarat for bridal and daily jewellery?',
-        'a' => 'When choosing a trusted jeweller in Gujarat, verify three factors: 1) 100% BIS Hallmark with a laser-engraved 6-digit alphanumeric HUID verifiable on the government BIS Care app, 2) Transparent live market bullion pricing with zero hidden retail markups, and 3) Video call inspection with certified digital scale weighing before purchase.',
+        'a' => 'When choosing a trusted jeweller in Gujarat, verify three factors: 1) BIS 916 HUID hallmarking (as per BIS norms) with a laser-engraved 6-digit alphanumeric HUID verifiable on the government BIS Care app, 2) Transparent live market bullion pricing with zero hidden retail markups, and 3) Video call inspection with certified digital scale weighing before purchase.',
     ],
     [
-        'q' => 'Can I buy certified gold & silver jewellery online with doorstep delivery across Gujarat?',
-        'a' => 'Yes. Customers across Gujarat (including Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Bhavnagar, Jamnagar, Junagadh, Sabarkantha, and all 33 districts) can browse our 60+ ready stock items and 138+ custom catalogue designs online, place orders with secure online checkout, or request insured delivery via direct WhatsApp video concierge at +91 9427080359.',
+        'q' => 'Can I reserve or order certified gold & silver jewellery online from across Gujarat?',
+        'a' => 'Yes. Customers across Gujarat (including Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Bhavnagar, Jamnagar, Junagadh, and Sabarkantha) can browse our ready stock and custom catalogue designs online, reserve pieces, or book a WhatsApp video consultation at +91 9427080359. Shipping availability, delivery method, and charges are confirmed directly on call after booking.',
     ],
     [
         'q' => 'How does ChandraKala Jewellers ensure transparent daily gold rates in Gujarat?',
@@ -52,7 +52,7 @@ $gujaratFaqs = [
     ],
     [
         'q' => 'How can I verify BIS Hallmark and HUID before purchasing from a jeweller in Gujarat?',
-        'a' => 'Every gold ornament at ChandraKala Jewellers features a laser-engraved 6-digit alphanumeric HUID code along with the BIS hallmark triangle stamp. You can input this HUID code directly into the government\'s official BIS Care App on Android or iOS to verify exact purity, assaying laboratory, and certification date instantly.',
+        'a' => 'BIS 916 HUID hallmarked gold ornaments at ChandraKala Jewellers feature a laser-engraved 6-digit alphanumeric HUID code along with the BIS hallmark triangle stamp (as per BIS norms; lightweight <2g items are billed with exact declared purity). You can input this HUID code directly into the government\'s official BIS Care App on Android or iOS to verify exact purity, assaying laboratory, and certification date instantly.',
     ],
     [
         'q' => 'How are making charges calculated at ChandraKala Jewellers?',
@@ -76,7 +76,7 @@ $pageCanonical = cj_abs_url('top-jewellers-in-gujarat');
 
 $seo = cj_merge_seo([
     'title' => 'Top Jeweller in Gujarat — ChandraKala Jewellers (916 BIS)',
-    'description' => 'ChandraKala Jewellers is a trusted top jeweller in Gujarat for 100% BIS 916 HUID hallmarked gold, traditional Gujarati bridal jewellery, live daily 22K/24K gold rates & insured delivery across Gujarat.',
+    'description' => 'ChandraKala Jewellers is a trusted jeweller in Gujarat (3-generation family heritage, ChandraKala Jewellers since 2014) for BIS 916 HUID hallmarked gold, traditional Gujarati bridal jewellery & live daily 22K/24K gold rates.',
     'keywords' => 'top jeweller in gujarat, jeweller in gujarat, top jewellers in gujarat, jewellers in gujarat, best jeweller in gujarat, best jewellers in gujarat, best gold jewellery showroom in gujarat, famous jewellers in gujarat, trusted jeweller in gujarat, 916 hallmarked gold jewellery gujarat, traditional gujarati bridal jewellery, gold dokiya design with price, gold magmala, hathpan gold, baliya gold, gold butti price, today gold rate in gujarat, 22k gold rate today gujarat, ahmedabad surat vadodara rajkot jeweller, chandrakala jewellers',
     'canonical' => $pageCanonical,
     'modified_iso' => cj_format_ist_iso($standard_rates['updated_at'] ?? null),
@@ -394,9 +394,9 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
 <main id="main-content" class="container page-enter" style="max-width:1100px;margin:0 auto;padding:0 1rem;">
     <!-- Hero Section -->
     <section class="gujarat-hero reveal">
-        <div class="gujarat-badge">Certified 100% BIS 916 HUID &bull; Heritage Jeweller in Gujarat</div>
+        <div class="gujarat-badge">BIS 916 HUID (As Per BIS Norms) &bull; 3-Generation Heritage</div>
         <h1>Top Jeweller in Gujarat — ChandraKala Jewellers</h1>
-        <p>Welcome to ChandraKala Jewellers, recognized as a top jeweller in Gujarat for 100% certified 22K 916 hallmarked gold, pure 999 fine silver, and 925 sterling silver jewellery. Trusted across three generations, we serve families, brides, and jewellery lovers across Gujarat with real-time transparent rates, direct artisan workshop pricing, and tamper-proof insured delivery.</p>
+        <p>Welcome to ChandraKala Jewellers, a trusted jeweller in Gujarat for BIS 916 HUID hallmarked gold (as per BIS norms), pure 999 fine silver, and 925 sterling silver jewellery. Carrying a 3-generation family heritage (operating under the name ChandraKala Jewellers since 2014), we serve families, brides, and jewellery lovers across Gujarat with real-time transparent rates, direct artisan workshop pricing, and live WhatsApp video inspection.</p>
     </section>
 
     <!-- 5 Pillars of Excellence -->
@@ -405,7 +405,7 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
             Why ChandraKala Jewellers Ranks Among the Top Jewellers in Gujarat
         </h2>
         <p style="text-align:center;color:var(--text-secondary,#4b5563);max-width:720px;margin:0 auto 1.5rem;">
-            As an artisan-led jeweller in Gujarat, we combine hereditary goldsmith craftsmanship with 100% digital transparency for families in Ahmedabad, Surat, Vadodara, Rajkot, and all 33 districts.
+            As an artisan-led jeweller in Gujarat, we combine hereditary goldsmith craftsmanship with digital transparency for families in Ahmedabad, Surat, Vadodara, Rajkot, and across Gujarat.
         </p>
 
         <div class="pillar-grid">
@@ -413,8 +413,8 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
                 <div class="pillar-icon-box">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v6.5c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6.5L12 2z"/><path d="m9 12 2 2 4-4"/></svg>
                 </div>
-                <h3>100% BIS 916 Hallmark (HUID)</h3>
-                <p>Every gold piece is certified with government-approved 6-digit alphanumeric HUID hallmarking, ensuring guaranteed 22K (91.6%) purity and verified authentication on the official BIS Care app.</p>
+                <h3>BIS 916 Hallmark (HUID)</h3>
+                <p>BIS 916 HUID hallmarked gold jewellery (as per BIS norms), with 6-digit alphanumeric HUID verifiable on the official BIS Care app for guaranteed 22K (91.6%) purity.</p>
             </div>
             <div class="pillar-card">
                 <div class="pillar-icon-box">
@@ -434,8 +434,8 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
                 <div class="pillar-icon-box">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                 </div>
-                <h3>Statewide Insured Delivery</h3>
-                <p>Enjoy secure insured delivery and personalized WhatsApp video shopping across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, and North Gujarat.</p>
+                <h3>Transparent Shipping &amp; Video Inspection</h3>
+                <p>Enjoy personalized WhatsApp video shopping; shipping availability, delivery method, and charges are confirmed directly on call after booking.</p>
             </div>
         </div>
     </section>
@@ -539,7 +539,7 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
         </div>
 
         <p style="margin-top:1rem;font-size:0.92rem;color:var(--text-secondary,#4b5563);">
-            Browse designs: <a href="gallery?metal_type=gold" style="color:#d4af37;font-weight:700;">22K Gold Collection &rarr;</a> | <a href="gallery?metal_type=silver" style="color:#d4af37;font-weight:700;">Silver Ornaments &rarr;</a> | <a href="Catalogue" style="color:#d4af37;font-weight:700;">138+ Custom Design Catalogue &rarr;</a>
+            Browse designs: <a href="gallery?metal_type=gold" style="color:#d4af37;font-weight:700;">22K Gold Collection &rarr;</a> | <a href="gallery?metal_type=silver" style="color:#d4af37;font-weight:700;">Silver Ornaments &rarr;</a> | <a href="Catalogue" style="color:#d4af37;font-weight:700;">Custom Design Catalogue &rarr;</a>
         </p>
     </section>
 
@@ -568,7 +568,7 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
                     </tr>
                     <tr>
                         <td><strong>BIS Hallmark &amp; HUID</strong></td>
-                        <td>100% Guaranteed 6-Digit HUID (BIS Care App Verifiable)</td>
+                        <td>BIS 916 HUID (As Per BIS Norms, BIS Care App Verifiable)</td>
                         <td>Standard Hallmark</td>
                     </tr>
                     <tr>
@@ -597,7 +597,7 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
             A Jeweller in Gujarat Serving Patrons Across Every Major District
         </h2>
         <p style="color:var(--text-secondary,#4b5563);line-height:1.6;margin-bottom:0.75rem;">
-            Whether you order online with insured transit or visit our showroom on Civil Road in Khedbrahma, ChandraKala Jewellers proudly delivers hallmarked gold and silver across all Gujarat regions:
+            Whether you reserve online for call confirmation or visit our showroom on Civil Road in Khedbrahma, ChandraKala Jewellers serves families across Gujarat regions:
         </p>
         <div class="cities-chips">
             <span class="city-chip"><span class="city-dot"></span>Ahmedabad</span>

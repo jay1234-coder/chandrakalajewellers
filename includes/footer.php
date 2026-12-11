@@ -2,7 +2,7 @@
     <div class="footer-container">
         <div class="footer-section">
             <h3>ChandraKala Jewellers</h3>
-            <p>Family-owned gold &amp; silver jewellery house in Gujarat. 100% BIS 916 hallmarked gold, pure silver, live IST rates &amp; insured delivery across all 33 districts of Gujarat.</p>
+            <p>3-generation family-owned gold &amp; silver jewellery house in Gujarat (ChandraKala Jewellers since 2014). BIS 916 HUID hallmarked gold, pure silver, live IST rates &amp; WhatsApp video consultation.</p>
         </div>
         <div class="footer-section">
             <h3>Quick Links</h3>
@@ -28,6 +28,7 @@
             <h3>Information</h3>
             <ul>
                 <li><a href="about">About Us</a></li>
+                <li><a href="policies">Shipping &amp; Exchange Policies</a></li>
                 <li><a href="contact">Contact Us</a></li>
                 <li><a href="follow-us">Instagram &amp; Google</a></li>
                 <li><a href="blog">Blog &amp; Care Tips</a></li>

@@ -58,6 +58,7 @@ User-agent: *
 Allow: /
 Allow: /index1
 Allow: /about
+Allow: /policies
 Allow: /gallery
 Allow: /Catalogue
 Allow: /product

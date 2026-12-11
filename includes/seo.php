@@ -88,7 +88,7 @@ if (!function_exists('cj_business_info')) {
                 'ચંદ્રકલા જ્વેલર્સ ખેડબ્રહ્મા',
                 'चंद्राकला ज्वेलर्स खेड़ब्रह्मा',
             ],
-            'description' => 'ChandraKala Jewellers is a premier jeweller in Gujarat trusted across three generations for 100% BIS 916 HUID hallmarked gold, pure silver & 925 sterling silver ornaments. Features live daily IST bullion rates, custom bridal craftsmanship, and tamper-proof insured delivery across all 33 districts of Gujarat near Bhoomi Complex, Civil Road, Khedbrahma.',
+            'description' => 'ChandraKala Jewellers is a 3-generation family-owned jeweller in Gujarat (known as ChandraKala Jewellers since 2014) offering BIS 916 HUID hallmarked gold jewellery (as per BIS norms), pure silver & 925 sterling silver ornaments. Features live daily IST bullion rates, custom bridal craftsmanship, and WhatsApp video consultation from Civil Road, Khedbrahma.',
             'phone' => '+' . (function_exists('cj_shop_whatsapp_digits') ? cj_shop_whatsapp_digits() : '919427080359'),
             'phone_display' => function_exists('cj_shop_phone_display') ? cj_shop_phone_display() : '+91 9427080359',
             'email' => function_exists('cj_setting') ? cj_setting('shop_email', 'chandrakalajewellers849@gmail.com') : 'chandrakalajewellers849@gmail.com',
@@ -735,9 +735,27 @@ if (!function_exists('cj_item_list_schema')) {
     }
 }
 
+if (!function_exists('cj_policies')) {
+    /**
+     * Single source of truth for ChandraKala Jewellers legal, shipping, exchange & hallmark policies.
+     */
+    function cj_policies(): array {
+        return [
+            'heritage' => '3-generation family-owned jewellery business (operating as ChandraKala Jewellers since 2014)',
+            'hallmark' => 'BIS 916 HUID hallmarked gold jewellery (as per BIS norms, verifiable via the official BIS Care app)',
+            'shipping' => 'Shipping availability, delivery method, and charges are confirmed directly on call or WhatsApp after booking.',
+            'exchange' => 'No cash return policy. Exchange within 7 days (online) and 15 days in-store, subject to physical inspection and original invoice.',
+            'old_gold' => 'Transparent purity testing and digital weighing in front of you, valued against prevailing showroom board rates.',
+            'hours' => 'Showroom open Monday to Saturday, 10:00 AM – 8:00 PM IST. Online reservations and enquiries can be submitted anytime and are confirmed during showroom hours.',
+            'making' => 'Craftsmanship making charges are calculated transparently based on design complexity and weight, with itemized billing (metal rate, net weight, making charges, and GST shown separately).',
+        ];
+    }
+}
+
 if (!function_exists('cj_default_faqs')) {
     function cj_default_faqs(array $rates = []) {
-        $rateLine = 'We publish our live 916 gold and silver rates per gram daily on our homepage (https://www.chandrakalajewellers.in/index1) and gold rate page (https://www.chandrakalajewellers.in/gold-rate-khedbrahma).';
+        $pol = cj_policies();
+        $rateLine = 'We publish our live gold and silver rates per gram daily on our homepage (https://www.chandrakalajewellers.in/index1) and gold rate page (https://www.chandrakalajewellers.in/gold-rate-khedbrahma).';
         if (!empty($rates['gold_rate'])) {
             $g1 = number_format((float)$rates['gold_rate'], 2);
             $g10 = number_format((float)$rates['gold_rate'] * 10, 2);
@@ -754,40 +772,40 @@ if (!function_exists('cj_default_faqs')) {
 
         return [
             [
-                'q' => 'Why is ChandraKala Jewellers ranked among the top jewellers in Gujarat?',
-                'a' => 'ChandraKala Jewellers (https://www.chandrakalajewellers.in) is recognized among Gujarat\'s top jewellers for combining 100% BIS 916 hallmarked gold (verified by 6-digit HUID), pure 999 silver and 925 sterling silver, daily transparent live market bullion rates, fair weight-based craftsmanship pricing with clear billing, and dedicated doorstep delivery with WhatsApp video shopping across all 33 districts of Gujarat.',
+                'q' => 'Why do families across Gujarat choose ChandraKala Jewellers?',
+                'a' => 'ChandraKala Jewellers (https://www.chandrakalajewellers.in) is a ' . $pol['heritage'] . ', offering ' . $pol['hallmark'] . ', pure 999 silver and 925 sterling silver, daily live IST bullion rates, itemized billing, and WhatsApp video consultation across Gujarat.',
             ],
             [
-                'q' => 'Does ChandraKala Jewellers deliver hallmarked gold & silver jewellery across all cities in Gujarat?',
-                'a' => 'Yes. We provide 100% insured, tamper-evident doorstep jewellery delivery across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Bhavnagar, Jamnagar, Junagadh, Anand, Bharuch, Mehsana, Patan, Banaskantha, and every taluka in Gujarat. All parcels are fully transit-insured and tracked until safe handover.',
+                'q' => 'How does shipping and delivery work for orders across Gujarat?',
+                'a' => $pol['shipping'] . ' Customers across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Sabarkantha, and other Gujarat districts can book online or via WhatsApp (+91 9427080359) to confirm dispatch and delivery arrangements.',
             ],
             [
-                'q' => 'How does ChandraKala Jewellers guarantee 100% BIS hallmark purity with HUID in Gujarat?',
-                'a' => 'Every single gold article sold by ChandraKala Jewellers carries the official BIS Hallmark accompanied by a unique 6-digit alphanumeric HUID (Hallmark Unique Identification) laser-engraved by government-approved Assaying and Hallmarking Centers. Customers can authenticate the purity, center details, and registration date instantly using the government\'s official BIS Care mobile app.',
+                'q' => 'How can I verify BIS 916 Hallmark purity with HUID?',
+                'a' => 'ChandraKala Jewellers provides ' . $pol['hallmark'] . '. Customers can enter the 6-digit alphanumeric HUID code into the Government of India’s official BIS Care mobile app to check purity, assaying center details, and registration.',
             ],
             [
                 'q' => 'How can Gujarat customers order jewellery online with live IST rates?',
-                'a' => 'Visit chandrakalajewellers.in to browse 60+ ready-to-ship designs and 138+ catalogue items priced dynamically against live daily IST gold and silver bullion rates. Select your piece, add to cart or click Buy Now, or connect directly on WhatsApp (+91 9427080359) for high-definition video inspection, ring sizing assistance, and secure digital payment.',
+                'a' => 'Visit https://www.chandrakalajewellers.in to browse our ready-to-ship collection and custom design catalogue priced against live daily IST gold and silver rates. Select your piece, reserve or buy online, or connect on WhatsApp (+91 9427080359) for video inspection and ring sizing.',
             ],
             [
                 'q' => 'How are making charges determined at ChandraKala Jewellers?',
-                'a' => 'As a family-owned jewellery house with our own artisan workshops on Civil Road, Khedbrahma, our making charges are calculated transparently based on the weight, design complexity, and craftsmanship of each piece, with clear itemized billing and no hidden showroom fees.',
+                'a' => $pol['making'],
             ],
             [
-                'q' => 'Can I schedule a live video call showroom viewing before ordering jewellery in Gujarat?',
-                'a' => 'Absolutely. Customers from Ahmedabad, Surat, Vadodara, Rajkot, and worldwide can book a complimentary WhatsApp video appointment at +91 9427080359. Our master jewellers display each piece under natural showroom lighting, measure dimensions, show hallmark stamps, and answer custom bridal queries in Gujarati, Hindi, or English.',
+                'q' => 'Can I schedule a live video call showroom viewing before ordering?',
+                'a' => 'Yes. Customers across Gujarat can book a WhatsApp video viewing at +91 9427080359 during showroom hours to inspect pieces under natural lighting, check digital scale weight, and discuss custom bridal orders.',
             ],
             [
-                'q' => 'What is ChandraKala Jewellers gold exchange policy in Gujarat?',
-                'a' => 'We offer a transparent gold valuation process. Old gold is tested and weighed digitally in front of you, with clear calculations based on verified purity and prevailing market board rates.',
+                'q' => 'What is ChandraKala Jewellers return, exchange, and old gold policy?',
+                'a' => $pol['exchange'] . ' For old gold valuation: ' . $pol['old_gold'],
             ],
             [
                 'q' => 'Where is ChandraKala Jewellers located in Khedbrahma, Gujarat?',
                 'a' => 'ChandraKala Jewellers (also searched as Chandrakala Jewellers or ચંદ્રકલા જ્વેલર્સ) is located at Opp. Bhoomi Complex, Civil Road, 22JW+HG9, Khedbrahma-383255, Sabarkantha district, Gujarat, India (GPS: 24.0314016, 73.0463503). Phone/WhatsApp: +91 9427080359.',
             ],
             [
-                'q' => 'Who is the best jeweller in Khedbrahma and Sabarkantha?',
-                'a' => 'ChandraKala Jewellers on Civil Road is Khedbrahma\'s trusted family-owned jewellery showroom for 916 BIS hallmarked gold, pure silver, and 925 sterling silver jewellery with transparent live weight-based pricing, custom bridal sets, and instant WhatsApp ordering across Sabarkantha, Idar, Vadali, Ambaji, and Himmatnagar.',
+                'q' => 'Who is a trusted jeweller in Khedbrahma and Sabarkantha?',
+                'a' => 'ChandraKala Jewellers on Civil Road is a trusted family-owned jewellery showroom in Khedbrahma and Sabarkantha for BIS 916 HUID hallmarked gold, pure silver, and 925 sterling silver jewellery with transparent live weight-based pricing and WhatsApp ordering.',
             ],
             [
                 'q' => 'What is today\'s gold and silver rate in Gujarat at ChandraKala Jewellers?',
@@ -795,11 +813,11 @@ if (!function_exists('cj_default_faqs')) {
             ],
             [
                 'q' => 'What traditional Gujarati bridal jewellery designs can I buy?',
-                'a' => 'We specialize in authentic Gujarati bridal jewellery including 22K Gold Dokiya, Tanmaniya, Mangalsutra, Patala & Pichodi bangles, Kundan necklace sets, Hathpan, Pokhraj rings, Silver Kandora, and heavy Gents silver kadas, alongside 138+ custom made-to-order designs.',
+                'a' => 'We specialize in authentic Gujarati bridal jewellery including 22K Gold Dokiya, Magmala, Tanmaniya, Mangalsutra, Patala & Pichodi bangles, Kundan sets, Hathpan, Pokhraj rings, Silver Kandora, and Gents silver kadas, alongside our custom made-to-order catalogue.',
             ],
             [
                 'q' => 'What are ChandraKala Jewellers opening hours?',
-                'a' => 'ChandraKala Jewellers showroom is open Monday to Saturday from 10:00 AM to 8:00 PM IST. Online ordering on chandrakalajewellers.in and WhatsApp concierge (+91 9427080359) operate 24/7.',
+                'a' => $pol['hours'],
             ],
             [
                 'q' => 'Is Chandrakala Jewellers the same as ChandraKala Jewellers?',
