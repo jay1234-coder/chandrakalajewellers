@@ -87,10 +87,20 @@ $seo = cj_merge_seo([
     </section>
 
     <section class="cj-pol-card">
-        <h2>6. Contact &amp; Grievance Details</h2>
+        <h2>6. Buyer Verification, Billing &amp; Payment Transparency</h2>
+        <ul>
+            <li><strong>Gross vs. Net Weight &amp; 3% GST Invoice:</strong> Gold rate is calculated strictly on net metal weight (stones, beads, or meena are itemized separately if applicable), plus transparent making charges and 3% GST on an itemized GST invoice.</li>
+            <li><strong>Intraday Rates &amp; Custom Orders:</strong> Board rates are updated in IST and can vary intraday; applicable rate and crafting timeline for reservations or custom orders are confirmed on call before finalizing.</li>
+            <li><strong>Payment Modes:</strong> Verified UPI, NEFT/RTGS, bank transfer, online checkout, and showroom payments directly to the registered ChandraKala Jewellers business account.</li>
+        </ul>
+    </section>
+
+    <section class="cj-pol-card">
+        <h2>7. Contact &amp; Grievance Details</h2>
         <p>
             <strong><?= htmlspecialchars($b['name']) ?></strong><br>
             <?= htmlspecialchars($b['street']) ?>, <?= htmlspecialchars($b['locality']) ?>-<?= htmlspecialchars($b['postal']) ?>, <?= htmlspecialchars($b['district']) ?>, <?= htmlspecialchars($b['region']) ?><br>
+            Showroom Hours: Tuesday – Sunday, 9:00 AM – 8:30 PM IST (Closed Monday)<br>
             Phone / WhatsApp: <a href="tel:<?= htmlspecialchars($b['phone']) ?>"><?= htmlspecialchars($b['phone_display']) ?></a><br>
             Email: <a href="mailto:<?= htmlspecialchars($b['email']) ?>"><?= htmlspecialchars($b['email']) ?></a>
         </p>

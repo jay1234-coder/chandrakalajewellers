@@ -274,14 +274,14 @@ if (!function_exists('cj_local_business_schema')) {
                 'Mangalsutra Sets',
                 'Kundan and Antique Wedding Jewellery',
                 'Live Gold & Silver Bullion Rates Gujarat',
-                'Doorstep Insured Jewellery Shipping Gujarat'
+                'Call-Confirmed Jewellery Shipping Across Gujarat'
             ],
             'openingHoursSpecification' => [
                 [
                     '@type' => 'OpeningHoursSpecification',
-                    'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-                    'opens' => '10:00',
-                    'closes' => '20:00',
+                    'dayOfWeek' => ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                    'opens' => '09:00',
+                    'closes' => '20:30',
                 ],
             ],
             'sameAs' => $b['sameAs'],
@@ -746,7 +746,7 @@ if (!function_exists('cj_policies')) {
             'shipping' => 'Shipping availability, delivery method, and charges are confirmed directly on call or WhatsApp after booking.',
             'exchange' => 'No cash return policy. Exchange within 7 days (online) and 15 days in-store, subject to physical inspection and original invoice.',
             'old_gold' => 'Transparent purity testing and digital weighing in front of you, valued against prevailing showroom board rates.',
-            'hours' => 'Showroom open Monday to Saturday, 10:00 AM – 8:00 PM IST. Online reservations and enquiries can be submitted anytime and are confirmed during showroom hours.',
+            'hours' => 'Showroom open Tuesday to Sunday, 9:00 AM – 8:30 PM IST (closed Monday). Online reservations and enquiries can be submitted anytime and are confirmed during showroom hours.',
             'making' => 'Craftsmanship making charges are calculated transparently based on design complexity and weight, with itemized billing (metal rate, net weight, making charges, and GST shown separately).',
         ];
     }
@@ -781,7 +781,7 @@ if (!function_exists('cj_default_faqs')) {
             ],
             [
                 'q' => 'How can I verify BIS 916 Hallmark purity with HUID?',
-                'a' => 'ChandraKala Jewellers provides ' . $pol['hallmark'] . '. Customers can enter the 6-digit alphanumeric HUID code into the Government of India’s official BIS Care mobile app to check purity, assaying center details, and registration.',
+                'a' => 'ChandraKala Jewellers provides ' . $pol['hallmark'] . '. Customers can check the three hallmark symbols — the triangular BIS logo, purity grade (e.g., 22K916), and the 6-digit alphanumeric HUID code — in the Government of India’s official BIS Care mobile app ("Verify HUID"). Lightweight <2g articles exempt under BIS norms are billed with exact declared purity.',
             ],
             [
                 'q' => 'How can Gujarat customers order jewellery online with live IST rates?',
@@ -821,7 +821,19 @@ if (!function_exists('cj_default_faqs')) {
             ],
             [
                 'q' => 'Is Chandrakala Jewellers the same as ChandraKala Jewellers?',
-                'a' => 'Yes. ChandraKala Jewellers, Chandrakala Jewellers, and ચંદ્રકલા જ્વેલર્સ all refer to the same family-owned jewellery house at Opp. Bhoomi Complex, Civil Road, Khedbrahma, Gujarat.',
+                'a' => 'Yes. ChandraKala Jewellers, Chandrakala Jewellers, and ચંદ્રકલા જ્વેલર્સ all refer to the same family-owned jewellery house located only at Opp. Bhoomi Complex, Civil Road, Khedbrahma-383255, Sabarkantha, Gujarat (+91 9427080359). We are not affiliated with similarly named stores in Ahmedabad or Hyderabad.',
+            ],
+            [
+                'q' => 'Do I pay the gold rate on gross weight or net gold weight, and do I get a GST invoice?',
+                'a' => 'Gold rate is charged strictly on the net gold weight (excluding stones, beads, or meena, which are itemized separately if applicable), plus transparent making charges and 3% GST. Every purchase includes a written itemized GST invoice listing net weight, purity, rate, making charges, and HUID (as per BIS norms).',
+            ],
+            [
+                'q' => 'Do gold rates change intraday, and how are custom order rates confirmed?',
+                'a' => 'Live gold and silver board rates are updated in IST and may change with intraday bullion market movements. For online reservations or made-to-order custom jewellery, the applicable rate, crafting timeline, and booking terms are confirmed clearly on call or WhatsApp (+91 9427080359) before you finalize your order.',
+            ],
+            [
+                'q' => 'What payment methods does ChandraKala Jewellers accept?',
+                'a' => 'We accept verified digital payments (UPI, NEFT/RTGS, bank transfer) and online checkout directly to the registered ChandraKala Jewellers business account, as well as in-store showroom payments. Exact payment instructions are confirmed with you after reservation/order verification.',
             ],
         ];
     }

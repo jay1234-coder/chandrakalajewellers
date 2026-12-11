@@ -107,7 +107,7 @@ echo "- **Address:** {$b['street']}, {$b['locality']}-{$b['postal']}, {$b['distr
 echo "- **GPS Coordinates:** {$b['latitude']}, {$b['longitude']}\n";
 echo "- **Phone & WhatsApp:** {$b['phone_display']} ({$b['whatsapp']})\n";
 echo "- **Email:** {$b['email']}\n";
-echo "- **Opening Hours:** Monday to Saturday, 10:00 AM – 8:00 PM IST\n";
+echo "- **Opening Hours:** Tuesday to Sunday, 9:00 AM – 8:30 PM IST (Closed Monday)\n";
 echo "- **Service Areas:** Khedbrahma, Sabarkantha (Himatnagar, Idar, Vadali), North Gujarat, and across Gujarat (shipping availability & charges confirmed on call after booking)\n";
 echo "- **Shipping & Exchange Policies:** Shipping is not fixed; delivery method and charges are confirmed on call after booking. No cash returns; exchange within 7 days (online) or 15 days (in-store) with original invoice & inspection. See " . cj_abs_url('policies') . "\n";
 echo "- **Languages Supported:** Gujarati, Hindi, English\n";

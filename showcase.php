@@ -82,9 +82,11 @@ $rateSilver925_1g = (float)($rate['silver_925_rate'] ?? 0);
 $rateUpdatedAt = $rate['updated_at'] ?? null;
 $rateUpdatedIst = !empty($rateUpdatedAt) ? cj_format_ist($rateUpdatedAt, 'd M Y, h:i A') : cj_format_ist(null, 'd M Y, h:i A');
 
-// Live IST Showroom Open Status (10:00 AM - 8:00 PM IST, Mon-Sun)
-$istHour = (int)date('G');
-$isShowroomOpen = ($istHour >= 10 && $istHour < 20);
+// Live IST Showroom Open Status (9:00 AM - 8:30 PM IST, Tue-Sun; Closed Monday)
+$istNow = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
+$istDow = (int)$istNow->format('N'); // 1=Mon .. 7=Sun
+$istHm  = (int)$istNow->format('Gi');
+$isShowroomOpen = ($istDow !== 1 && $istHm >= 900 && $istHm < 2030);
 
 // Pull verified store reviews (from product_reviews) as extra social proof
 $storeReviews = [];
@@ -604,7 +606,7 @@ $seo = cj_merge_seo([
             <section class="cj-sc-card">
                 <span class="cj-sc-status-pill <?= $isShowroomOpen ? 'is-open' : 'is-closed' ?>">
                     <span>●</span>
-                    <?= $isShowroomOpen ? 'Showroom Open Now · Until 8:00 PM IST' : 'Showroom Hours: 10:00 AM – 8:00 PM IST' ?>
+                    <?= $isShowroomOpen ? 'Showroom Open Now · Until 8:30 PM IST' : 'Showroom Hours: Tue–Sun, 9:00 AM – 8:30 PM IST' ?>
                 </span>
                 <h1 style="font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.28;">
                     <?= htmlspecialchars(cj_reel_seo_title($reel), ENT_QUOTES, 'UTF-8') ?>

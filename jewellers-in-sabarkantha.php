@@ -556,7 +556,7 @@ html[data-theme="dark"] .rate-card-table td.rate-gold-num {
                 <li><strong>Idar &amp; Vadali (15–30 mins via SH-9):</strong> Direct highway access straight to Civil Road, Opposite Bhoomi Complex in Khedbrahma—ideal for bridal <em>Patala</em>, <em>Magmala</em>, and <em>Dokiya</em> weight fittings.</li>
                 <li><strong>Himatnagar, Prantij &amp; Talod (45–70 mins):</strong> Families from Himatnagar (District HQ) visit for custom family wedding trousseaus, <em>Hathpan</em>, and pure 999 silver gifting articles, or preview pieces first via WhatsApp video call.</li>
                 <li><strong>Poshina, Vijaynagar &amp; Shamlaji–Ambaji Belt:</strong> Convenient stopover for traditional North Sabarkantha <em>Silver Kandora</em>, <em>Payal</em>, heavy Gents <em>Kadas</em>, and 916 HUID everyday gold chains.</li>
-                <li><strong>Showroom Landmark &amp; Hours:</strong> Opposite Bhoomi Complex, Civil Road, Khedbrahma-383255 (Monday–Saturday, 10:00 AM – 8:00 PM IST). Call <strong>+91 9427080359</strong> before travelling to reserve specific designs.</li>
+                <li><strong>Showroom Landmark &amp; Hours:</strong> Opposite Bhoomi Complex, Civil Road, Khedbrahma-383255 (Tuesday–Sunday, 9:00 AM – 8:30 PM IST; closed Monday). Call <strong>+91 9427080359</strong> before travelling to reserve specific designs.</li>
             </ul>
         </div>
     </section>

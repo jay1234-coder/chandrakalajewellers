@@ -55,7 +55,7 @@ $seo = cj_merge_seo([
             <li>Custom catalogue references crafted to your preferred weight and purity</li>
             <li>Live WhatsApp video showroom tour &amp; digital scale verification at <?= htmlspecialchars($b['phone_display']) ?></li>
             <li>Showroom HQ: <?= htmlspecialchars($b['street']) ?>, Khedbrahma-383255, Sabarkantha, Gujarat</li>
-            <li>Open Monday–Saturday, 10:00 AM – 8:00 PM IST (<a href="policies">View full policies &rarr;</a>)</li>
+            <li>Open Tuesday–Sunday, 9:00 AM – 8:30 PM IST (closed Monday) (<a href="policies">View full policies &rarr;</a>)</li>
         </ul>
         <p style="display:flex;flex-wrap:wrap;gap:10px;">
             <a class="btn" href="gallery">Shop Jewellery</a>
