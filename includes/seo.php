@@ -744,16 +744,22 @@ if (!function_exists('cj_policies')) {
             'heritage' => '3-generation family-owned jewellery business (operating as ChandraKala Jewellers since 2014)',
             'hallmark' => 'BIS 916 HUID hallmarked gold jewellery (as per BIS norms, verifiable via the official BIS Care app)',
             'shipping' => 'Shipping availability, delivery method, and charges are confirmed directly on call or WhatsApp after booking.',
-            'exchange' => 'No cash return policy. Exchange within 7 days (online) and 15 days in-store, subject to physical inspection and original invoice.',
-            'old_gold' => 'Transparent purity testing and digital weighing in front of you, valued against prevailing showroom board rates.',
+            'exchange' => 'No cash return policy. Exchange within 7 days (online) and 15 days in-store for unused ready-stock items with original invoice and tags (making charges and 3% GST excluded). Custom-made, engraved, or resized jewellery is not eligible for exchange or return.',
+            'old_gold' => 'We accept old gold bought from ChandraKala Jewellers as well as other jewellers for exchange or cash buyback. Purity is tested via kasoti (touchstone) and melting; a minor standard melting weight difference occurs as surface dirt and impurities burn off, and valuation is calculated on the verified net gold weight against prevailing showroom board rates.',
             'hours' => 'Showroom open Tuesday to Sunday, 9:00 AM – 8:30 PM IST (closed Monday). Online reservations and enquiries can be submitted anytime and are confirmed during showroom hours.',
-            'making' => 'Craftsmanship making charges are calculated transparently based on design complexity and weight, with itemized billing (metal rate, net weight, making charges, and GST shown separately).',
+            'making' => 'Making charges are billed as a percentage based on design complexity with no extra wastage added on top. Billing covers net metal rate, making charges, and 3% GST on a complete itemized GST invoice.',
+            'custom_orders' => 'For custom made-to-order jewellery, the gold rate is locked on the booking date. Delivery takes an average minimum of 10–15 days (including BIS HUID hallmarking), depending on the item.',
+            'silver' => '925 sterling silver jewellery (92.5% silver + 7.5% alloy for wearable strength) is BIS hallmarked; 999 fine silver is used for coins, idols, and puja items (wearable 999 jewellery is crafted only on custom order).',
+            'repairs' => 'Ring/bangle resizing, repair, cleaning, and polishing are available at our Khedbrahma showroom; minor repairs, cleaning, and polishing are generally complimentary, while major or heavy repairs depend on the item.',
         ];
     }
 }
 
-if (!function_exists('cj_default_faqs')) {
-    function cj_default_faqs(array $rates = []) {
+if (!function_exists('cj_categorized_faqs')) {
+    /**
+     * Comprehensive, verified buyer & safety FAQs grouped by topic for /faq and schema.
+     */
+    function cj_categorized_faqs(array $rates = []): array {
         $pol = cj_policies();
         $rateLine = 'We publish our live gold and silver rates per gram daily on our homepage (https://www.chandrakalajewellers.in/index1) and gold rate page (https://www.chandrakalajewellers.in/gold-rate-khedbrahma).';
         if (!empty($rates['gold_rate'])) {
@@ -771,71 +777,143 @@ if (!function_exists('cj_default_faqs')) {
         }
 
         return [
-            [
-                'q' => 'Why do families across Gujarat choose ChandraKala Jewellers?',
-                'a' => 'ChandraKala Jewellers (https://www.chandrakalajewellers.in) is a ' . $pol['heritage'] . ', offering ' . $pol['hallmark'] . ', pure 999 silver and 925 sterling silver, daily live IST bullion rates, itemized billing, and WhatsApp video consultation across Gujarat.',
+            'Purity, Hallmarking & Silver Care' => [
+                [
+                    'q' => 'How can I verify BIS 916 Hallmark purity with HUID?',
+                    'a' => 'ChandraKala Jewellers provides ' . $pol['hallmark'] . '. You can visit our store or ask on call/WhatsApp video call (+91 9427080359) to inspect the three hallmark symbols — the triangular BIS logo, purity grade (e.g., 22K916), and the 6-digit alphanumeric HUID code — and verify it on the Government of India’s official BIS Care app. Lightweight <2g articles exempt under BIS norms are billed with exact declared purity.',
+                ],
+                [
+                    'q' => '24K vs. 22K (916) Gold — Which should I buy for jewellery vs. investment?',
+                    'a' => 'For wearable gold jewellery ornaments (bridal sets, rings, chains, bangles), 22K (916) gold is best because it combines 91.6% pure gold with 8.4% alloying metals for strength and durability. For pure investment (coins, bars, bullion), 24K (99.9% pure gold) is best, as 24K is too soft for daily-wear ornaments.',
+                ],
+                [
+                    'q' => 'What is the difference between 999 Silver and 925 Sterling Silver, and why does silver tarnish?',
+                    'a' => $pol['silver'] . ' Yes, genuine 925 sterling silver naturally oxidizes and darkens over time when exposed to air, moisture, sweat, dirt, or perfumes — turning black does NOT mean it is fake. It can be easily restored with proper silver cleaning or showroom polishing.',
+                ],
             ],
-            [
-                'q' => 'How does shipping and delivery work for orders across Gujarat?',
-                'a' => $pol['shipping'] . ' Customers across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Sabarkantha, and other Gujarat districts can book online or via WhatsApp (+91 9427080359) to confirm dispatch and delivery arrangements.',
+            'Rates, Making Charges & GST Billing' => [
+                [
+                    'q' => 'What is today\'s gold and silver rate in Gujarat at ChandraKala Jewellers?',
+                    'a' => $rateLine,
+                ],
+                [
+                    'q' => 'Why is 22K gold rate calculated as 24K × 0.9166?',
+                    'a' => '22K gold contains 22 parts pure gold out of 24 parts (22 ÷ 24 = 91.66%, or 916 fineness). Multiplying the 24K pure gold rate by 0.9166 gives the exact proportional metal rate for 22K (916) gold jewellery.',
+                ],
+                [
+                    'q' => 'How are making charges calculated, and is there any extra wastage fee?',
+                    'a' => $pol['making'],
+                ],
+                [
+                    'q' => 'Do I pay gold rate on gross weight or net gold weight, and what details are on the GST invoice?',
+                    'a' => 'Gold rate is charged strictly on the net gold weight (excluding stones, beads, or meena). Every purchase includes an itemized GST invoice showing our GSTIN, customer name & contact details, PAN details (where applicable), HSN code, gross weight, net gold weight, purity (22K916), rate/gram, making charges, HUID number, 3% GST, discount (if applied), invoice date, delivery/handover schedule, and payment/exchange settlement details.',
+                ],
             ],
-            [
-                'q' => 'How can I verify BIS 916 Hallmark purity with HUID?',
-                'a' => 'ChandraKala Jewellers provides ' . $pol['hallmark'] . '. Customers can check the three hallmark symbols — the triangular BIS logo, purity grade (e.g., 22K916), and the 6-digit alphanumeric HUID code — in the Government of India’s official BIS Care mobile app ("Verify HUID"). Lightweight <2g articles exempt under BIS norms are billed with exact declared purity.',
+            'Ordering, Video Call & Custom Jewellery' => [
+                [
+                    'q' => 'How can Gujarat customers order jewellery online or via WhatsApp video call?',
+                    'a' => 'Browse our ready-to-ship collection and custom design catalogue at https://www.chandrakalajewellers.in, reserve or buy online, or message us on WhatsApp (+91 9427080359) for a live video showroom tour with digital scale weighing and HUID inspection.',
+                ],
+                [
+                    'q' => 'For custom made-to-order jewellery, how is the gold rate locked and how long does delivery take?',
+                    'a' => $pol['custom_orders'],
+                ],
+                [
+                    'q' => 'What payment methods does ChandraKala Jewellers accept?',
+                    'a' => 'We accept verified digital payments (UPI, NEFT/RTGS, bank transfer) and online checkout directly to the registered ChandraKala Jewellers business account, as well as in-store showroom payments. Payment details are confirmed after order verification.',
+                ],
+                [
+                    'q' => 'What traditional Gujarati bridal jewellery designs can I buy?',
+                    'a' => 'We specialize in authentic Gujarati bridal jewellery including 22K Gold Dokiya, Magmala, Tanmaniya, Mangalsutra, Patala & Pichodi bangles, Kundan sets, Hathpan, Pokhraj rings, Silver Kandora, and Gents silver kadas, alongside our custom made-to-order catalogue.',
+                ],
             ],
-            [
-                'q' => 'How can Gujarat customers order jewellery online with live IST rates?',
-                'a' => 'Visit https://www.chandrakalajewellers.in to browse our ready-to-ship collection and custom design catalogue priced against live daily IST gold and silver rates. Select your piece, reserve or buy online, or connect on WhatsApp (+91 9427080359) for video inspection and ring sizing.',
+            'Old Gold Exchange, Buyback & Repairs' => [
+                [
+                    'q' => 'Do you accept old gold from other jewellers for exchange or cash buyback?',
+                    'a' => $pol['old_gold'],
+                ],
+                [
+                    'q' => 'What is ChandraKala Jewellers return and 7-day / 15-day exchange policy?',
+                    'a' => $pol['exchange'],
+                ],
+                [
+                    'q' => 'Do you offer ring/bangle resizing, repair, cleaning, and polishing?',
+                    'a' => $pol['repairs'],
+                ],
             ],
-            [
-                'q' => 'How are making charges determined at ChandraKala Jewellers?',
-                'a' => $pol['making'],
-            ],
-            [
-                'q' => 'Can I schedule a live video call showroom viewing before ordering?',
-                'a' => 'Yes. Customers across Gujarat can book a WhatsApp video viewing at +91 9427080359 during showroom hours to inspect pieces under natural lighting, check digital scale weight, and discuss custom bridal orders.',
-            ],
-            [
-                'q' => 'What is ChandraKala Jewellers return, exchange, and old gold policy?',
-                'a' => $pol['exchange'] . ' For old gold valuation: ' . $pol['old_gold'],
-            ],
-            [
-                'q' => 'Where is ChandraKala Jewellers located in Khedbrahma, Gujarat?',
-                'a' => 'ChandraKala Jewellers (also searched as Chandrakala Jewellers or ચંદ્રકલા જ્વેલર્સ) is located at Opp. Bhoomi Complex, Civil Road, 22JW+HG9, Khedbrahma-383255, Sabarkantha district, Gujarat, India (GPS: 24.0314016, 73.0463503). Phone/WhatsApp: +91 9427080359.',
-            ],
-            [
-                'q' => 'Who is a trusted jeweller in Khedbrahma and Sabarkantha?',
-                'a' => 'ChandraKala Jewellers on Civil Road is a trusted family-owned jewellery showroom in Khedbrahma and Sabarkantha for BIS 916 HUID hallmarked gold, pure silver, and 925 sterling silver jewellery with transparent live weight-based pricing and WhatsApp ordering.',
-            ],
-            [
-                'q' => 'What is today\'s gold and silver rate in Gujarat at ChandraKala Jewellers?',
-                'a' => $rateLine,
-            ],
-            [
-                'q' => 'What traditional Gujarati bridal jewellery designs can I buy?',
-                'a' => 'We specialize in authentic Gujarati bridal jewellery including 22K Gold Dokiya, Magmala, Tanmaniya, Mangalsutra, Patala & Pichodi bangles, Kundan sets, Hathpan, Pokhraj rings, Silver Kandora, and Gents silver kadas, alongside our custom made-to-order catalogue.',
-            ],
-            [
-                'q' => 'What are ChandraKala Jewellers opening hours?',
-                'a' => $pol['hours'],
-            ],
-            [
-                'q' => 'Is Chandrakala Jewellers the same as ChandraKala Jewellers?',
-                'a' => 'Yes. ChandraKala Jewellers, Chandrakala Jewellers, and ચંદ્રકલા જ્વેલર્સ all refer to the same family-owned jewellery house located only at Opp. Bhoomi Complex, Civil Road, Khedbrahma-383255, Sabarkantha, Gujarat (+91 9427080359). We are not affiliated with similarly named stores in Ahmedabad or Hyderabad.',
-            ],
-            [
-                'q' => 'Do I pay the gold rate on gross weight or net gold weight, and do I get a GST invoice?',
-                'a' => 'Gold rate is charged strictly on the net gold weight (excluding stones, beads, or meena, which are itemized separately if applicable), plus transparent making charges and 3% GST. Every purchase includes a written itemized GST invoice listing net weight, purity, rate, making charges, and HUID (as per BIS norms).',
-            ],
-            [
-                'q' => 'Do gold rates change intraday, and how are custom order rates confirmed?',
-                'a' => 'Live gold and silver board rates are updated in IST and may change with intraday bullion market movements. For online reservations or made-to-order custom jewellery, the applicable rate, crafting timeline, and booking terms are confirmed clearly on call or WhatsApp (+91 9427080359) before you finalize your order.',
-            ],
-            [
-                'q' => 'What payment methods does ChandraKala Jewellers accept?',
-                'a' => 'We accept verified digital payments (UPI, NEFT/RTGS, bank transfer) and online checkout directly to the registered ChandraKala Jewellers business account, as well as in-store showroom payments. Exact payment instructions are confirmed with you after reservation/order verification.',
+            'Shipping, Trust & Showroom Details' => [
+                [
+                    'q' => 'How does shipping and delivery work for orders across Gujarat?',
+                    'a' => $pol['shipping'] . ' Customers across Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar, Sabarkantha, and other Gujarat districts can book online or via WhatsApp (+91 9427080359) to confirm dispatch and delivery arrangements.',
+                ],
+                [
+                    'q' => 'Why do families across Gujarat choose ChandraKala Jewellers?',
+                    'a' => 'ChandraKala Jewellers (https://www.chandrakalajewellers.in) is a ' . $pol['heritage'] . ', offering ' . $pol['hallmark'] . ', BIS hallmarked 925 sterling silver, daily live IST bullion rates, itemized GST billing, and WhatsApp video consultation.',
+                ],
+                [
+                    'q' => 'Where is ChandraKala Jewellers located and what are the opening hours?',
+                    'a' => 'We are located at Opp. Bhoomi Complex, Civil Road, 22JW+HG9, Khedbrahma-383255, Sabarkantha district, Gujarat (GPS: 24.0314016, 73.0463503). Phone/WhatsApp: +91 9427080359. ' . $pol['hours'],
+                ],
+                [
+                    'q' => 'Is Chandrakala Jewellers the same as ChandraKala Jewellers?',
+                    'a' => 'Yes. ChandraKala Jewellers, Chandrakala Jewellers, and ચંદ્રકલા જ્વેલર્સ all refer to the same family-owned jewellery house located only at Opp. Bhoomi Complex, Civil Road, Khedbrahma-383255, Sabarkantha, Gujarat (+91 9427080359). We are not affiliated with similarly named stores in Ahmedabad or Hyderabad.',
+                ],
             ],
         ];
+    }
+}
+
+if (!function_exists('cj_product_faqs')) {
+    /**
+     * Metal-category-specific FAQs for product.php.
+     */
+    function cj_product_faqs(string $metalType, array $rates = []): array {
+        $pol = cj_policies();
+        $mt = strtolower(trim($metalType));
+        $common = [
+            [
+                'q' => 'How do shipping and 7-day / 15-day exchange work?',
+                'a' => $pol['shipping'] . ' ' . $pol['exchange'],
+            ],
+            [
+                'q' => 'What details will be on my GST invoice?',
+                'a' => 'Your itemized GST invoice lists our GSTIN, HSN code, gross & net weight, purity, daily metal rate, percentage making charges, HUID (as per BIS norms), 3% GST, invoice date, delivery schedule, and payment details.',
+            ],
+        ];
+        if (strpos($mt, 'silver') !== false) {
+            return array_merge([
+                [
+                    'q' => 'Is this silver jewellery 925 BIS hallmarked, and why does silver tarnish?',
+                    'a' => $pol['silver'] . ' Real silver naturally oxidizes/tarnishes when exposed to air, moisture, sweat, or perfume (this does not mean it is fake) and can be cleaned or polished.',
+                ],
+                [
+                    'q' => 'Can I get resizing, cleaning, or polishing later?',
+                    'a' => $pol['repairs'],
+                ],
+            ], $common);
+        }
+        return array_merge([
+            [
+                'q' => 'How can I verify BIS 916 HUID purity before paying?',
+                'a' => 'Visit our showroom or ask on WhatsApp video call (+91 9427080359) to inspect the BIS triangle logo, 22K916 stamp, and 6-digit HUID code on the official BIS Care app. Lightweight <2g items are billed with exact declared purity as per BIS norms.',
+            ],
+            [
+                'q' => 'Are making charges extra on top of wastage, and is 22K rate 24K × 0.9166?',
+                'a' => $pol['making'] . ' Our 22K (916) rate is calculated as 24K pure gold rate × 0.9166 (91.6% purity).',
+            ],
+        ], $common);
+    }
+}
+
+if (!function_exists('cj_default_faqs')) {
+    function cj_default_faqs(array $rates = []) {
+        $flat = [];
+        foreach (cj_categorized_faqs($rates) as $items) {
+            foreach ($items as $item) {
+                $flat[] = $item;
+            }
+        }
+        return $flat;
     }
 }
 

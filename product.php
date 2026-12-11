@@ -447,10 +447,49 @@ $seo = cj_merge_seo([
                 </a>
             </div>
             <p style="font-size:12px;color:var(--text-secondary,#666);margin:14px 0 0;line-height:1.55;">
-                <strong>Shipping &amp; Exchange:</strong> Shipping details &amp; charges are confirmed on call after booking. No return policy; exchange within 7 days (online) or 15 days in-store.
+                <strong>Shipping &amp; Exchange:</strong> Shipping details &amp; charges are confirmed on call after booking. No return policy; exchange within 7 days (online) or 15 days in-store (unused ready-stock with invoice; custom items excluded). <a href="policies" style="color:#b8860b;font-weight:600;">Full Policies &rarr;</a>
             </p>
         </div>
     </div>
+
+    <?php
+    $prodFaqs = function_exists('cj_product_faqs') ? cj_product_faqs((string)($product['metal_type'] ?? 'gold')) : [];
+    if ($prodFaqs):
+    ?>
+    <section aria-labelledby="prod-faq-heading" style="margin-top:40px;background:var(--surface,#fff);border:1px solid var(--border-color,#e5e7eb);border-radius:14px;padding:1.5rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:0.75rem;">
+            <h2 id="prod-faq-heading" class="product-title" style="font-size:22px;margin:0;">Buyer Questions &amp; Purity Guide</h2>
+            <a href="faq" style="font-size:0.88rem;color:#b8860b;font-weight:600;text-decoration:none;">View All FAQs &rarr;</a>
+        </div>
+        <?php foreach ($prodFaqs as $pf): ?>
+            <details style="border-bottom:1px solid var(--border-color,#e5e7eb);padding:0.75rem 0;">
+                <summary style="font-weight:600;cursor:pointer;color:var(--text-primary,#111827);"><?= htmlspecialchars($pf['q']) ?></summary>
+                <p style="margin:0.5rem 0 0;color:var(--text-secondary,#4b5563);line-height:1.6;font-size:0.93rem;"><?= htmlspecialchars($pf['a']) ?></p>
+            </details>
+        <?php endforeach; ?>
+        <form id="cjProdAskForm" style="margin-top:1.15rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input type="text" name="question" required minlength="5" maxlength="500" placeholder="Ask a question about <?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?> (weight, HUID, making charges)..." style="flex:1 1 260px;padding:0.65rem 0.9rem;border:1px solid var(--border-color,#d1d5db);border-radius:8px;font-size:0.9rem;">
+            <button type="submit" class="btn" style="background:#16a34a;border-color:#16a34a;color:#fff;border-radius:8px;">Ask on WhatsApp</button>
+        </form>
+        <script>
+        (function(){
+            var f = document.getElementById('cjProdAskForm');
+            if (!f) return;
+            f.addEventListener('submit', function(e){
+                e.preventDefault();
+                var q = (f.question.value || '').trim();
+                var fd = new FormData();
+                fd.append('question', q);
+                fd.append('product_id', '<?= (int)$product['id'] ?>');
+                fd.append('source_page', 'product');
+                fetch('api/ask-question.php', { method: 'POST', body: fd }).catch(function(){});
+                var msg = 'Namaste, I have a question about <?= addslashes((string)$product['name']) ?> (ID #<?= (int)$product['id'] ?>): ' + q;
+                window.open('https://wa.me/<?= htmlspecialchars($waDigits, ENT_QUOTES, 'UTF-8') ?>?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+            });
+        })();
+        </script>
+    </section>
+    <?php endif; ?>
 
     <?php if ($related): ?>
     <section class="related-section" aria-labelledby="related-heading" style="margin-top:48px;">

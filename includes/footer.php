@@ -28,6 +28,7 @@
             <h3>Information</h3>
             <ul>
                 <li><a href="about">About Us</a></li>
+                <li><a href="faq">FAQs &amp; Buyer Guide</a></li>
                 <li><a href="policies">Shipping &amp; Exchange Policies</a></li>
                 <li><a href="contact">Contact Us</a></li>
                 <li><a href="follow-us">Instagram &amp; Google</a></li>

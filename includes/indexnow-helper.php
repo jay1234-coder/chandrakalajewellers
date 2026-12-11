@@ -43,6 +43,7 @@ if (!function_exists('cj_build_sitemap_xml')) {
             ['loc' => cj_abs_url('reels'), 'lastmod' => $nowIso, 'changefreq' => 'daily', 'priority' => '0.95'],
             ['loc' => cj_abs_url('Catalogue'), 'lastmod' => $nowIso, 'changefreq' => 'weekly', 'priority' => '0.92'],
             ['loc' => cj_abs_url('about'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.85'],
+            ['loc' => cj_abs_url('faq'), 'lastmod' => $nowIso, 'changefreq' => 'weekly', 'priority' => '0.88'],
             ['loc' => cj_abs_url('policies'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.80'],
             ['loc' => cj_abs_url('contact'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.85'],
             ['loc' => cj_abs_url('follow-us'), 'lastmod' => $nowIso, 'changefreq' => 'monthly', 'priority' => '0.80'],

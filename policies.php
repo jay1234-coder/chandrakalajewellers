@@ -66,17 +66,17 @@ $seo = cj_merge_seo([
     <section class="cj-pol-card">
         <h2>2. Return &amp; Exchange Policy</h2>
         <p><?= htmlspecialchars($pol['exchange']) ?></p>
-        <p>Custom-made or altered items are handled on a case-by-case basis as discussed prior to order confirmation.</p>
     </section>
 
     <section class="cj-pol-card">
-        <h2>3. BIS 916 HUID Hallmarking &amp; Rate Transparency</h2>
-        <p>We offer <?= htmlspecialchars($pol['hallmark']) ?>. Lightweight gold items exempt under BIS weight thresholds are billed with exact declared purity.</p>
-        <p>Daily showroom rates clearly distinguish between <strong>24K Pure Gold (999)</strong> and <strong>22K (916) Gold</strong> (<code>24K &times; 0.9166</code>). <?= htmlspecialchars($pol['making']) ?></p>
+        <h2>3. BIS 916 HUID Hallmarking, Silver Purity &amp; Rate Transparency</h2>
+        <p>We offer <?= htmlspecialchars($pol['hallmark']) ?>. Lightweight gold items exempt under BIS weight thresholds are billed with exact declared purity. Customers can inspect the hallmark in-store or request verification on call/WhatsApp video.</p>
+        <p>Daily showroom rates clearly distinguish between <strong>24K Pure Gold (999)</strong> (for investment coins/bars) and <strong>22K (916) Gold</strong> (<code>24K &times; 0.9166</code>, best for wearable ornaments). <?= htmlspecialchars($pol['making']) ?></p>
+        <p><?= htmlspecialchars($pol['silver']) ?></p>
     </section>
 
     <section class="cj-pol-card">
-        <h2>4. Old Gold Valuation</h2>
+        <h2>4. Old Gold Exchange &amp; Cash Buyback</h2>
         <p><?= htmlspecialchars($pol['old_gold']) ?></p>
     </section>
 
@@ -87,10 +87,11 @@ $seo = cj_merge_seo([
     </section>
 
     <section class="cj-pol-card">
-        <h2>6. Buyer Verification, Billing &amp; Payment Transparency</h2>
+        <h2>6. Billing, Custom Orders &amp; Showroom Repairs</h2>
         <ul>
-            <li><strong>Gross vs. Net Weight &amp; 3% GST Invoice:</strong> Gold rate is calculated strictly on net metal weight (stones, beads, or meena are itemized separately if applicable), plus transparent making charges and 3% GST on an itemized GST invoice.</li>
-            <li><strong>Intraday Rates &amp; Custom Orders:</strong> Board rates are updated in IST and can vary intraday; applicable rate and crafting timeline for reservations or custom orders are confirmed on call before finalizing.</li>
+            <li><strong>Itemized GST Invoice:</strong> Lists GSTIN, HSN code, invoice date, delivery/handover schedule, customer name &amp; contact, PAN details (where applicable), gross weight, net gold weight, purity (<code>22K916</code>), rate/gram, percentage making charges, HUID number, discount (if applied), 3% GST, and payment/exchange settlement details.</li>
+            <li><strong>Custom Made-to-Order Jewellery:</strong> <?= htmlspecialchars($pol['custom_orders']) ?></li>
+            <li><strong>Resizing, Repair &amp; Polishing:</strong> <?= htmlspecialchars($pol['repairs']) ?></li>
             <li><strong>Payment Modes:</strong> Verified UPI, NEFT/RTGS, bank transfer, online checkout, and showroom payments directly to the registered ChandraKala Jewellers business account.</li>
         </ul>
     </section>
