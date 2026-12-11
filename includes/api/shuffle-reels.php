@@ -7,7 +7,9 @@ require_once dirname(__DIR__, 2) . '/config/db.php';
 require_once dirname(__DIR__, 2) . '/includes/reels.php';
 
 header('Content-Type: application/json; charset=UTF-8');
-header('Cache-Control: no-cache, no-store, must-revalidate');
+header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 
 try {
     $allReels = cj_get_ranked_reels($conn, 40, true, 'top');

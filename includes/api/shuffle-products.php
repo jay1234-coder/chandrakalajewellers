@@ -8,7 +8,9 @@ require_once dirname(__DIR__, 2) . '/includes/img-helper.php';
 require_once dirname(__DIR__, 2) . '/includes/pricing.php';
 
 header('Content-Type: application/json; charset=UTF-8');
-header('Cache-Control: no-cache, no-store, must-revalidate');
+header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 
 if (!function_exists('get_metal_name')) {
     function get_metal_name($metal) {
@@ -46,7 +48,7 @@ try {
 
             ob_start();
             ?>
-            <div class="product reveal<?= $delayClass ?><?= !empty($row['is_sold_out']) ? ' is-sold-out' : '' ?> metal-<?= htmlspecialchars($row['metal_type']) ?>" style="animation:fadeIn 0.35s ease;">
+            <div class="product reveal visible<?= $delayClass ?><?= !empty($row['is_sold_out']) ? ' is-sold-out' : '' ?> metal-<?= htmlspecialchars($row['metal_type']) ?>" style="animation:fadeIn 0.35s ease;">
                 <a href="product?id=<?= (int)$row['id'] ?>" class="product-media-link">
                     <?php if (!empty($row['is_sold_out'])): ?>
                         <span class="sold-out-badge">Sold Out</span>

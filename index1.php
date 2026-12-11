@@ -630,11 +630,20 @@ function shuffleHomeProducts() {
     if (btn) btn.classList.add('is-shuffling');
     grid.classList.add('is-fading');
 
-    fetch('/api/shuffle-products')
-        .then(function(r) { return r.json(); })
+    fetch('api/shuffle-products?t=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
         .then(function(data) {
             if (data && data.ok && data.html) {
                 grid.innerHTML = data.html;
+                grid.querySelectorAll('.reveal').forEach(function(el) {
+                    el.classList.add('visible');
+                });
+                if (typeof window.cjSyncWishlistUI === 'function') {
+                    window.cjSyncWishlistUI();
+                }
             }
         })
         .catch(function(err) {
@@ -655,8 +664,11 @@ function shuffleHomeReels() {
     if (btn) btn.classList.add('is-shuffling');
     container.classList.add('is-fading');
 
-    fetch('/api/shuffle-reels')
-        .then(function(r) { return r.json(); })
+    fetch('api/shuffle-reels?t=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
         .then(function(data) {
             if (data && data.ok && data.html) {
                 var bento = container.querySelector('.cj-reels-bento');
