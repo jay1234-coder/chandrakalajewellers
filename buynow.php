@@ -1,4 +1,5 @@
 <?php
+header('X-Robots-Tag: noindex, nofollow');
 require 'config/db.php';
 require_once 'includes/pricing.php';
 require_once 'includes/img-helper.php';
@@ -16,11 +17,11 @@ ini_set('log_errors', '1');
 // Get product ID
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($id <= 0) {
-    http_response_code(404);
+    http_response_code(410);
     if (file_exists(__DIR__ . '/404.php')) {
         include __DIR__ . '/404.php';
     } else {
-        echo "404 - Product Not Found";
+        echo "410 - Product No Longer Available";
     }
     exit;
 }
@@ -31,11 +32,11 @@ $manual_rates = cj_get_manual_rates($conn);
 // Fetch product
 $productQuery = $conn->query("SELECT * FROM jewellery_items WHERE id = $id");
 if (!$productQuery || $productQuery->num_rows === 0) {
-    http_response_code(404);
+    http_response_code(410);
     if (file_exists(__DIR__ . '/404.php')) {
         include __DIR__ . '/404.php';
     } else {
-        echo "404 - Product Not Found";
+        echo "410 - Product No Longer Available";
     }
     exit;
 }

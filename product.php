@@ -22,11 +22,12 @@ cj_expire_reservations($conn);
 // Validate and get product ID
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($id <= 0) {
-    http_response_code(404);
+    http_response_code(410);
+    header('X-Robots-Tag: noindex, nofollow');
     if (file_exists(__DIR__ . '/404.php')) {
         include __DIR__ . '/404.php';
     } else {
-        echo "404 - Product Not Found";
+        echo "410 - Product No Longer Available";
     }
     exit;
 }
@@ -34,11 +35,12 @@ if ($id <= 0) {
 // Fetch product details
 $product = $conn->query("SELECT * FROM jewellery_items WHERE id = $id")->fetch_assoc();
 if (!$product) {
-    http_response_code(404);
+    http_response_code(410);
+    header('X-Robots-Tag: noindex, nofollow');
     if (file_exists(__DIR__ . '/404.php')) {
         include __DIR__ . '/404.php';
     } else {
-        echo "404 - Product Not Found";
+        echo "410 - Product No Longer Available";
     }
     exit;
 }
